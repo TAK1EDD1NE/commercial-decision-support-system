@@ -101,10 +101,10 @@ def cap_outliers(df: pd.DataFrame, columns: list[str], upper_quantile: float = 0
     """Cap extreme values at the specified upper quantile."""
     df = df.copy()
     for col in columns:
-        if col not in df.columns or df[col].dtype not in (float, int, np.float64, np.int64):
+        if col not in df.columns or not pd.api.types.is_numeric_dtype(df[col]):
             continue
         cap = df[col].quantile(upper_quantile)
-        if pd.notna(cap) and cap > 0:
+        if pd.notna(cap):
             n_capped = (df[col] > cap).sum()
             if n_capped > 0:
                 df[col] = df[col].clip(upper=cap)
