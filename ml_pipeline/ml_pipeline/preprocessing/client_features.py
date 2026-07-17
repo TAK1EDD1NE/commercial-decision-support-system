@@ -9,12 +9,11 @@ from ml_pipeline.config import TIER_THRESHOLDS
 def build_client_features(tables: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Build one-row-per-client feature DataFrame.
 
-    Consumes tables: clients, factures, commandes, projets, secterus, nature_client, segments.
+    Consumes tables: clients, factures, projets.
     Returns a DataFrame indexed by client_id.
     """
     clients = tables.get("clients", pd.DataFrame()).copy()
     factures = tables.get("factures", pd.DataFrame()).copy()
-    commandes = tables.get("commandes", pd.DataFrame()).copy()
     projets = tables.get("projets", pd.DataFrame()).copy()
 
     if clients.empty:
