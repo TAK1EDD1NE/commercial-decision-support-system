@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pipeline data copy (original data lives in Data/ as the source of truth)
+ml_pipeline/data/
+
+# Model artifacts
+ml_pipeline/models_saved/
+
+# Feature store (generated Parquet files)
+ml_pipeline/feature_store/
+
+# Outputs (model results)
+ml_pipeline/outputs/
+
+# IDE
+.vscode/
+.idea/
