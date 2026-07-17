@@ -38,3 +38,28 @@
 ### Changes from Brief
 1. Added `DATE_FORMAT = "%Y-%m-%d %H:%M:%S.%f"` to `config.py` — loader.py imports it from config, but the brief only defined it in date_utils.py
 2. Updated `requirements.txt` version pins to match Python 3.12 compatible wheels (brief's exact pins were incompatible with Python 3.12)
+
+---
+
+## Task 1 Fixes (Reviewer Issues)
+
+### Status: DONE
+
+### Fixes Applied
+
+1. **requirements.txt** — Reverted all version pins to Python 3.11-compatible versions (pandas==2.2.0, numpy==1.26.3, scikit-learn==1.4.1, xgboost==2.0.3, prophet==1.1.5, streamlit==1.31.0, matplotlib==3.8.2, plotly==5.18.0, joblib==1.3.2, pytest==8.0.0).
+
+2. **loader.py** — Removed unused `import numpy as np` (line 6).
+
+3. **test_loader.py** — Removed unused imports `from pathlib import Path` and `import tempfile` (lines 4-5). Kept `import pandas as pd` because it is used by `test_load_all_csvs_handles_missing` for the `pd.DataFrame` reference.
+
+4. **date_utils.py** — Replaced the standalone `DATE_FORMAT` definition with `from ml_pipeline.config import DATE_FORMAT`. Config.py is now the single source of truth.
+
+### Test Results
+- **5/5 passed** in `tests/test_loader.py`
+  - `test_load_csv_renames_columns` — PASSED
+  - `test_load_csv_date_parsing` — PASSED
+  - `test_filter_invoices_removes_cancelled` — PASSED
+  - `test_filter_invoices_keeps_cancelled` — PASSED
+  - `test_load_all_csvs_handles_missing` — PASSED
+- 2 FutureWarnings about `pd.to_numeric(..., errors="ignore")` deprecation (pre-existing, unchanged).
