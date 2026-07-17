@@ -4,7 +4,7 @@ from datetime import datetime
 
 import pandas as pd
 
-DATE_FORMAT = "%Y-%m-%d %H:%M:%S.%f"
+from ml_pipeline.config import DATE_FORMAT
 
 
 def parse_date(value: object) -> datetime | None:

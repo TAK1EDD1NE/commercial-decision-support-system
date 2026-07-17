@@ -1,8 +1,6 @@
 """Tests for the CSV loader module."""
 
 import pandas as pd
-from pathlib import Path
-import tempfile
 
 from ml_pipeline.preprocessing.loader import load_csv, load_all_csvs, filter_invoices
 

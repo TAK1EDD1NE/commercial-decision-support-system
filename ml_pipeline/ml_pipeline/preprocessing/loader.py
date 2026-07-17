@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pandas as pd
-import numpy as np
 
 from ml_pipeline.config import (
     CSV_FILES,
