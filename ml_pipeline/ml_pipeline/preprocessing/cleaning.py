@@ -22,13 +22,15 @@ CLEANING_RULES = {
         "montant": "zero",
         "montant_tva": "zero",
         "montant_ttc": "zero",
-        "montant_timbre": "zero",
         "montant_remise": "zero",
         # Price per unit: null means unknown — fill with median
         "pu": "median",
         # Rebate/bonus flags: null → 0
         "fact_ristourne": "zero",
-        "fact_bonus": "zero",
+        # Drop columns not useful for analysis
+        "montant_timbre": "drop_column",
+        "nature_paiement": "drop_column",
+        "fact_bonus": "drop_column",
     },
     "commandes": {
         "qt_sac": "zero", "qt_vrac": "zero", "qt_sacl": "zero",
@@ -41,6 +43,8 @@ CLEANING_RULES = {
         "solde_avance": "zero",
         "blocked": "zero",
         "exonhored": "zero",
+        # Remove rows with no nature (placeholders with no activity)
+        "nature": "drop_row",
     },
     "projets": {
         "montant": "zero",
@@ -52,6 +56,10 @@ CLEANING_RULES = {
         "ristourne": "zero",
         "bloqued": "zero",
         "valide": "zero",
+        # Drop columns not useful for analysis
+        "DATE_DEBUT": "drop_column",
+        "BESOIN_ACCORDE_CLINKER": "drop_column",
+        "BESOIN_EXPRIME_CLINKER": "drop_column",
     },
     "remises": {
         "pourcent": "median",
