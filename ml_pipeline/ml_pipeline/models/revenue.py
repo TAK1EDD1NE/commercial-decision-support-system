@@ -11,7 +11,7 @@ import xgboost as xgb
 import joblib
 
 from ml_pipeline.config import MODELS_DIR, FORECAST_HORIZON
-from ml_pipeline.utils.metrics import all_metrics
+from ml_pipeline.utils.metrics import all_metrics, mape
 from ml_pipeline.models.base import save_run_summary
 
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -141,9 +141,57 @@ def ensemble_forecast(
     return result
 
 
+def compute_adaptive_weight(
+    prophet_forecast: pd.DataFrame,
+    xgb_model: xgb.XGBRegressor | None,
+    monthly_df: pd.DataFrame,
+    target_col: str = "total_revenue",
+    eval_months: int = 12,
+    power: float = 3.0,
+) -> float:
+    """Compute Prophet weight from recent relative model performance.
+
+    Returns weight in [0, 1] — higher means more trust in Prophet.
+    Compares both models' MAPE on periods where XGBoost has its own
+    features (not just a Prophet fallback), then inversely weights.
+    Higher *power* makes the cutoff sharper (3.0 ~ near-hard selection).
+    """
+    if xgb_model is None:
+        return 1.0
+
+    # Run ensemble at neutral weight to get both model columns
+    result = ensemble_forecast(
+        prophet_forecast, xgb_model, monthly_df,
+        target_col=target_col, prophet_weight=0.5,
+    )
+    merged = result.merge(monthly_df[["month", target_col]], on="month", how="left")
+    hist = merged[merged["actual"].notna()].tail(eval_months)
+
+    if len(hist) < 2:
+        return 0.5
+
+    y_true = hist["actual"].values
+    p_preds = hist["yhat"].values
+    x_preds = hist["xgb_pred"].values
+
+    # Periods where XGBoost has its own prediction (not a Prophet fallback)
+    both = ~np.isnan(x_preds) & (x_preds != p_preds)
+    if both.sum() < 2:
+        return 1.0  # XGBoost rarely has features here — lean on Prophet
+
+    p_mape_shared = mape(y_true[both], p_preds[both])
+    x_mape_shared = mape(y_true[both], x_preds[both])
+
+    inv_p = 1.0 / (max(p_mape_shared, 0.01) ** power)
+    inv_x = 1.0 / (max(x_mape_shared, 0.01) ** power)
+    return float(inv_p / (inv_p + inv_x))
+
+
 def train_and_forecast(monthly_df: pd.DataFrame) -> dict:
     """Full training pipeline for all 4 targets. Returns results dict."""
     targets = ["total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue"]
+    # Two-pass: train models first, then compute adaptive weights per form
+    models = {}
     results = {}
 
     for target in targets:
@@ -163,10 +211,26 @@ def train_and_forecast(monthly_df: pd.DataFrame) -> dict:
             xgb_model_path = MODELS_DIR / f"xgb_{target}.json"
             joblib.dump(xgb_model, xgb_model_path)
 
-        # Ensemble
-        ensemble = ensemble_forecast(prophet_fc, xgb_model, monthly_df, target_col=target)
+        models[target] = (prophet_fc, xgb_model)
+        results[target] = {
+            "prophet_model_path": str(prophet_model_path),
+            "xgb_model_path": str(xgb_model_path) if xgb_model_path else None,
+        }
 
-        # Metrics on validation (test) period — aligned on historical rows only
+    # Second pass: adaptive weighting per target
+    weights = {}
+    for target, (prophet_fc, xgb_model) in models.items():
+        weight = compute_adaptive_weight(
+            prophet_fc, xgb_model, monthly_df, target_col=target,
+        )
+        weights[target] = weight
+
+        ensemble = ensemble_forecast(
+            prophet_fc, xgb_model, monthly_df,
+            target_col=target, prophet_weight=weight,
+        )
+
+        # Metrics on validation (test) period
         merged = ensemble.merge(
             monthly_df[["month", target]], on="month", how="left"
         )
@@ -175,12 +239,11 @@ def train_and_forecast(monthly_df: pd.DataFrame) -> dict:
         test_preds = hist["ensemble"].values[-6:]
         metrics = all_metrics(test_actuals, test_preds) if len(test_actuals) > 1 else {}
 
-        results[target] = {
+        results[target].update({
             "forecast": ensemble,
             "metrics": metrics,
-            "prophet_model_path": str(prophet_model_path),
-            "xgb_model_path": str(xgb_model_path) if xgb_model_path else None,
-        }
+            "prophet_weight": weight,
+        })
 
     return results
 
@@ -216,6 +279,10 @@ def run_revenue_pipeline(monthly_df: pd.DataFrame, output_dir: str | Path = None
             "model": "revenue_forecast",
             "targets": list(results.keys()),
             "metrics": {t: results[t]["metrics"] for t in results if results[t]["metrics"]},
+            "prophet_weights": {
+                t: round(results[t].get("prophet_weight", 0.5), 3)
+                for t in results
+            },
         }
         save_run_summary(output_dir, summary)
 
