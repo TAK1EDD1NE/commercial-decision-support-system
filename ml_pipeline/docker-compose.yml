@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  pipeline:
+    build: .
+    container_name: gica-ml-pipeline
+    volumes:
+      - ./data:/app/data:ro
+      - ./outputs:/app/outputs
+      - ./models_saved:/app/models_saved
+      - ./feature_store:/app/feature_store
+    command: python run.py
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: gica-ml-dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./outputs:/app/outputs:ro
+    command: streamlit run dashboard/app.py --server.port=8501 --server.address=0.0.0.0
+    depends_on:
+      - pipeline

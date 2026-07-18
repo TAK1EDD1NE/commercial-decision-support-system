@@ -1,0 +1,11 @@
+.git
+__pycache__/
+*.pyc
+.env
+tests/
+.gitignore
+feature_store/
+outputs/
+models_saved/
+*.parquet
+*.pkl
