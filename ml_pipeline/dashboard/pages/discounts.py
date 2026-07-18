@@ -18,9 +18,18 @@ def show():
         return
 
     df = pd.read_csv(disc_file)
-    df["recommended_discount_pct"] = df["recommended_discount_pct"].fillna(
-        df["recommended_discount"] * 100
-    )
+
+    # Defensive column handling for schema drift
+    if "recommended_discount_pct" not in df.columns:
+        if "recommended_discount" in df.columns:
+            df["recommended_discount_pct"] = df["recommended_discount"] * 100
+        else:
+            st.warning("Discount data is missing required columns.")
+            return
+    elif df["recommended_discount_pct"].isna().any() and "recommended_discount" in df.columns:
+        df["recommended_discount_pct"] = df["recommended_discount_pct"].fillna(
+            df["recommended_discount"] * 100
+        )
 
     # Summary metrics
     col1, col2, col3 = st.columns(3)
