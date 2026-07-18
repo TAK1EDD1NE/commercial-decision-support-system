@@ -39,6 +39,35 @@ def test_clean_all_drops_column():
     assert "produit_id" not in cleaned["commandes"].columns
 
 
+def test_clean_all_drops_row():
+    """Rows with null in drop_row column should be removed."""
+    df = pd.DataFrame({"nature": ["01", None, "02", None], "client_id": [1, 2, 3, 4]})
+    tables = {"clients": df}
+    cleaned = clean_all(tables)
+    assert len(cleaned["clients"]) == 2
+    assert cleaned["clients"]["nature"].isna().sum() == 0
+
+
+def test_clean_all_projets_drops_extra_columns():
+    """Projets cleaning should drop the clinker and date_debut columns."""
+    df = pd.DataFrame({
+        "projet_id": [1],
+        "montant": [500000],
+        "date_debut": [pd.NaT],
+        "besoin_exprime_clinker": [None],
+        "besoin_accorde_clinker": [None],
+        "tot_qt_programmee_clinker": [None],
+        "tot_qt_livree_clinker": [None],
+    })
+    tables = {"projets": df}
+    cleaned = clean_all(tables)
+    for col in ["date_debut", "besoin_exprime_clinker", "besoin_accorde_clinker",
+                "tot_qt_programmee_clinker", "tot_qt_livree_clinker"]:
+        assert col not in cleaned["projets"].columns, f"{col} should be dropped"
+    assert "projet_id" in cleaned["projets"].columns
+    assert "montant" in cleaned["projets"].columns
+
+
 def test_cap_outliers():
     """cap_outliers should cap values above the upper quantile."""
     df = pd.DataFrame({"montant_ttc": [100, 200, 300, 100000]})

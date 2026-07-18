@@ -86,10 +86,34 @@ FACTURES_COLUMNS = {
     "FACT_BONUS": "fact_bonus",
 }
 
+PROJETS_COLUMNS = {
+    "PROJET_ID": "projet_id",
+    "CLIENT_ID": "client_id",
+    "SEGMENT_ACTIVITE": "segment_activite",
+    "WILAYA": "wilaya",
+    "DATE_CREATION": "date_creation",
+    "DATE_DEBUT": "date_debut",
+    "DATE_FIN": "date_fin",
+    "DELAIS": "delaid",
+    "MONTANT": "montant",
+    "BESOIN_EXPRIME": "besoin_exprime",
+    "BESOIN_ACCORDE": "besoin_accorde",
+    "TOT_QT_PROGRAMMEE": "tot_qt_programmee",
+    "TOT_QT_LIVREE": "tot_qt_livree",
+    "BESOIN_EXPRIME_CLINKER": "besoin_exprime_clinker",
+    "BESOIN_ACCORDE_CLINKER": "besoin_accorde_clinker",
+    "TOT_QT_PROGRAMMEE_CLINKER": "tot_qt_programmee_clinker",
+    "TOT_QT_LIVREE_CLINKER": "tot_qt_livree_clinker",
+    "RISTOURNE": "ristourne",
+    "BLOQUED": "bloqued",
+    "VALIDE": "valide",
+}
+
 ALL_COLUMN_MAPS = {
     "clients": CLIENTS_COLUMNS,
     "commandes": COMMANDES_COLUMNS,
     "factures": FACTURES_COLUMNS,
+    "projets": PROJETS_COLUMNS,
 }
 
 # Date columns per table
@@ -97,6 +121,7 @@ DATE_COLUMNS = {
     "clients": ["date_creation"],
     "commandes": ["date_commande"],
     "factures": ["date_facture"],
+    "projets": ["date_creation", "date_debut", "date_fin"],
 }
 
 # Delivery form columns

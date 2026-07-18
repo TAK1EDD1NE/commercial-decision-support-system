@@ -57,9 +57,11 @@ CLEANING_RULES = {
         "bloqued": "zero",
         "valide": "zero",
         # Drop columns not useful for analysis
-        "DATE_DEBUT": "drop_column",
-        "BESOIN_ACCORDE_CLINKER": "drop_column",
-        "BESOIN_EXPRIME_CLINKER": "drop_column",
+        "date_debut": "drop_column",
+        "besoin_accorde_clinker": "drop_column",
+        "besoin_exprime_clinker": "drop_column",
+        "tot_qt_programmee_clinker": "drop_column",
+        "tot_qt_livree_clinker": "drop_column",
     },
     "remises": {
         "pourcent": "median",
