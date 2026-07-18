@@ -115,7 +115,8 @@ def ensemble_forecast(
 
     if xgb_model is not None:
         feature_cols = [c for c in monthly_df.columns
-                        if c not in ("month", "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue")]
+                        if c not in ("month", "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue")
+                        and not c.startswith("total_volume")]
         feature_cols = [c for c in feature_cols if monthly_df[c].notna().sum() > 3]
 
         # Align monthly_df rows with result rows by month
