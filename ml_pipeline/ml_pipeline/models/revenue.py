@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from prophet import Prophet
-from prophet.serialize import model_to_json, model_from_json
+from prophet.serialize import model_to_json
 import xgboost as xgb
 import joblib
 
@@ -122,9 +122,12 @@ def ensemble_forecast(
         merged = result.merge(
             monthly_df[["month"] + feature_cols], on="month", how="left"
         )
+        has_features = merged[feature_cols].notna().all(axis=1)
         xgb_features = merged[feature_cols].values
         xgb_pred = xgb_model.predict(xgb_features)
-        result["xgb_pred"] = xgb_pred
+
+        # Fall back to Prophet-only for dates without features
+        result["xgb_pred"] = np.where(has_features, xgb_pred, result["yhat"])
 
         # Blend
         result["ensemble"] = (
@@ -162,12 +165,13 @@ def train_and_forecast(monthly_df: pd.DataFrame) -> dict:
         # Ensemble
         ensemble = ensemble_forecast(prophet_fc, xgb_model, monthly_df, target_col=target)
 
-        # Metrics on validation (test) period
+        # Metrics on validation (test) period — aligned on historical rows only
         merged = ensemble.merge(
             monthly_df[["month", target]], on="month", how="left"
         )
-        test_actuals = merged["actual"].dropna().values[-6:]  # last 6 months
-        test_preds = merged["ensemble"].values[-len(test_actuals):]
+        hist = merged[merged["actual"].notna()]
+        test_actuals = hist["actual"].values[-6:]
+        test_preds = hist["ensemble"].values[-6:]
         metrics = all_metrics(test_actuals, test_preds) if len(test_actuals) > 1 else {}
 
         results[target] = {
