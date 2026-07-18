@@ -14,8 +14,10 @@ def test_build_monthly_totals_returns_expected_columns(sample_factures):
     tables = {"factures": sample_factures}
     monthly = build_monthly_totals(tables)
     expected_cols = [
-        "month", "total_revenue", "sac_revenue", "vrac_revenue",
-        "invoice_count", "active_clients",
+        "month", "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue",
+        "total_volume_sac", "total_volume_vrac", "total_volume_clinker",
+        "invoice_count", "active_clients", "avg_discount_rate", "avg_invoice_amount",
+        "revenue_lag_1m", "revenue_ma_3m", "month_num", "quarter", "year",
     ]
     for col in expected_cols:
         assert col in monthly.columns, f"Missing column: {col}"
@@ -35,8 +37,14 @@ def test_build_monthly_totals_lag_features(sample_factures):
     tables = {"factures": sample_factures}
     monthly = build_monthly_totals(tables)
     assert "revenue_lag_1m" in monthly.columns
-    # First row may have NaN lag — that's expected
-    assert monthly["revenue_lag_1m"].isna().iloc[0] or True
+    assert "revenue_lag_3m" in monthly.columns
+    assert "revenue_lag_6m" in monthly.columns
+    assert "revenue_lag_12m" in monthly.columns
+    assert "sac_lag_1m" in monthly.columns
+    assert "vrac_lag_1m" in monthly.columns
+    assert "clinker_lag_1m" in monthly.columns
+    # First row may have NaN lag (no prior data) — both NaN and numeric are valid
+    assert pd.isna(monthly["revenue_lag_1m"].iloc[0]) or isinstance(monthly["revenue_lag_1m"].iloc[0], (int, float))
 
 
 def test_split_time_series(sample_factures):
