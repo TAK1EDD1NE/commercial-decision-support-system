@@ -59,7 +59,7 @@ def show():
     st.subheader("Client Details")
     display_cols = [
         "client_id", "value_tier", "behavioral_cluster", "rfm_score",
-        "growth_trend", "total_revenue", "total_volume",
+        "revenue_level", "total_revenue", "total_volume",
     ]
     display_cols = [c for c in display_cols if c in filtered.columns]
     st.dataframe(filtered[display_cols], use_container_width=True)

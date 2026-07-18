@@ -139,14 +139,13 @@ def recommend_discounts(
         df["recommended_discount"] = df["client_id"].map(avg_discounts).fillna(0.0)
 
     # Optional: revenue forecast adjustment
-    if revenue_forecast and "total_revenue" in revenue_forecast:
-        # Simple: if total forecast < rolling average, lean +0.5%
-        forecast_total = revenue_forecast.get("total_revenue", {}).get("ensemble", 0)
-        if isinstance(forecast_total, pd.Series) and len(forecast_total) > 0:
-            avg_forecast = forecast_total.mean()
-            hist_avg = df["total_revenue"].mean() if "total_revenue" in df.columns else 1
-            if avg_forecast < hist_avg * 0.9:  # 10% below historical
-                df["recommended_discount"] = (df["recommended_discount"] + 0.005).clip(0, 0.5)
+    # Access the ensemble column from the forecast DataFrame (nested dict path)
+    fc = revenue_forecast.get("total_revenue", {}).get("forecast", None) if revenue_forecast else None
+    if fc is not None and not fc.empty and "ensemble" in fc.columns:
+        avg_forecast = fc["ensemble"].mean()
+        hist_avg = df["total_revenue"].mean() if "total_revenue" in df.columns else 1
+        if avg_forecast < hist_avg * 0.9:  # 10% below historical — lean +0.5%
+            df["recommended_discount"] = (df["recommended_discount"] + 0.005).clip(0, 0.5)
 
     df["min_discount"] = 0.0
     df["max_discount"] = df["value_tier"].map(

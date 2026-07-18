@@ -7,7 +7,7 @@ import tempfile
 
 from ml_pipeline.models.segmentation import (
     compute_rfm_scores,
-    compute_growth_trend,
+    compute_revenue_level,
     compute_behavioral_clusters,
     run_segmentation,
 )
@@ -22,13 +22,13 @@ def test_compute_rfm_scores(sample_tables):
     assert result["rfm_score"].between(0, 100).all()
 
 
-def test_compute_growth_trend(sample_tables):
-    """Growth trend should classify each client."""
+def test_compute_revenue_level(sample_tables):
+    """Revenue level should classify each client."""
     from ml_pipeline.preprocessing.client_features import build_client_features
     features = build_client_features(sample_tables)
-    result = compute_growth_trend(features)
-    assert "growth_trend" in result.columns
-    assert result["growth_trend"].isin(["increasing", "stable", "declining", "unknown"]).all()
+    result = compute_revenue_level(features)
+    assert "revenue_level" in result.columns
+    assert result["revenue_level"].isin(["high", "medium", "low", "unknown"]).all()
 
 
 def test_compute_behavioral_clusters(sample_tables):
@@ -48,5 +48,5 @@ def test_run_segmentation_end_to_end(sample_tables):
     with tempfile.TemporaryDirectory() as tmp:
         result = run_segmentation(features, output_dir=tmp)
         assert len(result) == len(features)
-        for col in ["value_tier", "behavioral_cluster", "rfm_score", "growth_trend"]:
+        for col in ["value_tier", "behavioral_cluster", "rfm_score", "revenue_level"]:
             assert col in result.columns

@@ -15,7 +15,7 @@ from ml_pipeline.models.base import save_run_summary
 def compute_rfm_scores(features: pd.DataFrame) -> pd.DataFrame:
     """Compute Recency, Frequency, Monetary scores (1-100 scale).
 
-    Adds columns: rfm_score (weighted composite), growth_trend.
+    Adds columns: rfm_score (weighted composite), revenue_level.
     """
     df = features.copy()
 
@@ -56,31 +56,31 @@ def compute_rfm_scores(features: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def compute_growth_trend(features: pd.DataFrame) -> pd.DataFrame:
-    """Classify clients by revenue growth trend: increasing, stable, or declining.
+def compute_revenue_level(features: pd.DataFrame) -> pd.DataFrame:
+    """Classify clients by revenue level relative to the population: high, medium, low.
 
-    Requires invoice data with timestamps to compute per-client trend.
-    Falls back to comparing total_revenue vs avg_invoice_amount as a proxy.
+    Compares a client's average revenue per invoice against the population median
+    as a cross-sectional level indicator.
     """
     df = features.copy()
     if "total_revenue" not in df.columns or "invoice_count" not in df.columns:
-        df["growth_trend"] = "unknown"
+        df["revenue_level"] = "unknown"
         return df
 
-    # Simple heuristic: avg revenue per invoice as growth proxy
+    # Cross-sectional: avg revenue per invoice as level benchmark
     df["avg_rev_per_invoice"] = np.where(
         df["invoice_count"] > 0,
         df["total_revenue"] / df["invoice_count"],
         0,
     )
     median_avg = df["avg_rev_per_invoice"].median()
-    df["growth_trend"] = np.select(
+    df["revenue_level"] = np.select(
         [
             (df["avg_rev_per_invoice"] > median_avg * 1.2),
             (df["avg_rev_per_invoice"] < median_avg * 0.8),
         ],
-        ["increasing", "declining"],
-        default="stable",
+        ["high", "low"],
+        default="medium",
     )
     return df
 
@@ -130,8 +130,6 @@ def compute_behavioral_clusters(features: pd.DataFrame, n_clusters: int = 5) -> 
 
 def _label_cluster(X: np.ndarray, labels: np.ndarray) -> dict:
     """Generate human-readable labels for each cluster based on centroid position."""
-    from sklearn.metrics import pairwise_distances_argmin_min
-
     centroids = np.array([X[labels == i].mean(axis=0) for i in np.unique(labels)])
     # Higher centroid score on first PC = higher revenue/volume
     pc1_rank = np.argsort(centroids[:, 0])  # ascending
@@ -159,7 +157,7 @@ def run_segmentation(client_features: pd.DataFrame, output_dir: str | Path = Non
     df = compute_rfm_scores(df)
 
     # 3. Growth trend
-    df = compute_growth_trend(df)
+    df = compute_revenue_level(df)
 
     # 4. Behavioral clusters
     df = compute_behavioral_clusters(df)
@@ -167,7 +165,7 @@ def run_segmentation(client_features: pd.DataFrame, output_dir: str | Path = Non
     # Select output columns
     output_cols = [
         "client_id", "value_tier", "behavioral_cluster", "rfm_score",
-        "growth_trend", "total_revenue", "total_volume", "invoice_count",
+        "revenue_level", "total_revenue", "total_volume", "invoice_count",
         "recency_months", "frequency",
     ]
     output_cols = [c for c in output_cols if c in df.columns]
