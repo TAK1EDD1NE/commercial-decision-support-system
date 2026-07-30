@@ -41,7 +41,7 @@ def train_prophet(
     model.add_seasonality(name="quarterly", period=91.25, fourier_order=5)
     model.fit(prophet_df)
 
-    future = model.make_future_dataframe(periods=forecast_months, freq="ME")
+    future = model.make_future_dataframe(periods=forecast_months, freq="MS")
     forecast = model.predict(future)
 
     # Merge with actuals
@@ -60,10 +60,15 @@ def train_xgboost(
 
     Returns (model, train_df, test_df).
     """
+    # Features that require knowing the predicted month's data — exclude them
+    # from XGBoost since they won't be available for true future forecasts.
+    _leaky = {"invoice_count", "active_clients", "avg_discount_rate", "avg_invoice_amount"}
+
     feature_cols = [
         c for c in monthly_df.columns
         if c not in ("month", "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue")
         and not c.startswith("total_volume")
+        and c not in _leaky
     ]
     # Only keep feature columns that have at least some non-NaN values
     feature_cols = [c for c in feature_cols if monthly_df[c].notna().sum() > 3]
@@ -98,6 +103,58 @@ def train_xgboost(
     return model, train_df, test_df
 
 
+def _compute_future_features(
+    future_months: pd.Series,
+    hist_df: pd.DataFrame,
+    feature_cols: list[str],
+) -> pd.DataFrame:
+    """Build feature vectors for future months from known historical data.
+
+    Extends the historical df with future months (revenue = NaN), then applies
+    the same lag/rolling/calendar logic as timeseries_features.  The shift()
+    and rolling() calls naturally reference the known historical rows.
+    """
+    hist = hist_df.copy()
+
+    # Build a skeleton future df — only the columns needed for feature computation
+    future = pd.DataFrame({"month": pd.to_datetime(list(future_months))})
+    skeleton_cols = [
+        "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue",
+        "total_volume_sac", "total_volume_vrac", "total_volume_clinker",
+        "invoice_count", "active_clients", "avg_discount_rate", "avg_invoice_amount",
+    ]
+    for col in skeleton_cols:
+        if col in hist.columns:
+            future[col] = np.nan
+
+    combined = (
+        pd.concat([hist, future], ignore_index=True)
+        .sort_values("month")
+        .reset_index(drop=True)
+    )
+
+    # Same logic as _add_lag_features in timeseries_features.py
+    for lag in (1, 3, 6, 12):
+        combined[f"revenue_lag_{lag}m"] = combined["total_revenue"].shift(lag)
+        combined[f"sac_lag_{lag}m"] = combined["sac_revenue"].shift(lag)
+        combined[f"vrac_lag_{lag}m"] = combined["vrac_revenue"].shift(lag)
+        combined[f"clinker_lag_{lag}m"] = combined["clinker_revenue"].shift(lag)
+
+    # Same logic as _add_rolling_features — BUT shift by 1 so the window
+    # looks at known historical rows only (the future month's own revenue is NaN).
+    for w in (3, 6):
+        combined[f"revenue_ma_{w}m"] = combined["total_revenue"].shift(1).rolling(w).mean()
+        combined[f"revenue_std_{w}m"] = combined["total_revenue"].shift(1).rolling(w).std()
+
+    combined["month_num"] = combined["month"].dt.month
+    combined["quarter"] = combined["month"].dt.quarter
+    combined["year"] = combined["month"].dt.year
+
+    result = combined.iloc[len(hist):]
+    keep = {"month"} | {c for c in feature_cols if c in result.columns}
+    return result[sorted(keep)]
+
+
 def ensemble_forecast(
     prophet_forecast: pd.DataFrame,
     xgb_model: xgb.XGBRegressor | None,
@@ -114,10 +171,21 @@ def ensemble_forecast(
     result.rename(columns={"ds": "month"}, inplace=True)
 
     if xgb_model is not None:
+        _leaky = {"invoice_count", "active_clients", "avg_discount_rate", "avg_invoice_amount"}
         feature_cols = [c for c in monthly_df.columns
                         if c not in ("month", "total_revenue", "sac_revenue", "vrac_revenue", "clinker_revenue")
-                        and not c.startswith("total_volume")]
+                        and not c.startswith("total_volume")
+                        and c not in _leaky]
         feature_cols = [c for c in feature_cols if monthly_df[c].notna().sum() > 3]
+
+        # Build features for future months that aren't in the historical df
+        future_months = result[~result["month"].isin(monthly_df["month"])]["month"]
+        if len(future_months) > 0:
+            future_df = _compute_future_features(future_months, monthly_df, feature_cols)
+            if not future_df.empty:
+                monthly_df = pd.concat(
+                    [monthly_df, future_df], ignore_index=True
+                ).drop_duplicates(subset="month")
 
         # Align monthly_df rows with result rows by month
         merged = result.merge(
