@@ -21,7 +21,7 @@ at the end of each month.
 | DB connection | Host + port + service name, via `python-oracledb` thin mode; credentials in a local `.env` |
 | Extract scope | Incremental by default — only rows newer than what is already in each CSV |
 | Full re-extract start | **2016-01-01** (the beginning of the data — current `factures.csv` already has rows back to 2016) |
-| Schedule | First day of each month (data for the finished month is final), configurable via `CRON_SCHEDULE` |
+| Schedule | Runs once per month on the 1st (data for the finished month is final). Implemented as a daily guard that fires the job only when a month is due — so a missed run self-heals. `CRON_SCHEDULE` sets the guard's cadence. |
 | Failure recovery | Missed/stale runs self-heal via a nightly guard that re-triggers when a run is overdue |
 
 ## Architecture
@@ -108,12 +108,15 @@ the existing pipeline. Backwards compatible: plain `python run.py` behaves exact
   - volumes: `./data:/app/data` (**rw** — the scheduler is the only writer), `./outputs`,
     `./models_saved`, `./feature_store`, `./logs:/var/log/scheduler`
 - The `pipeline` service gets an explicit `image: gica-ml-pipeline:latest` tag so the scheduler image
-  can build `FROM` it; it stays the manual/one-shot runner.
+  can build `FROM` it; it stays the manual/one-shot runner. Its `./data` mount changes from `:ro` to
+  read-write so a manual `docker compose run pipeline python run.py --extract` can also write CSVs
+  (harmless for the read-only train path).
 
 ### 5. Configuration — `.env`, `.env.example`, `.gitignore`
 
 - `ml_pipeline/.env.example` (committed): documents `ORACLE_HOST`, `ORACLE_PORT`, `ORACLE_SERVICE`,
-  `ORACLE_USER`, `ORACLE_PASSWORD`, `CRON_SCHEDULE` (default `30 2 1 * *` — 02:30 on the 1st).
+  `ORACLE_USER`, `ORACLE_PASSWORD`, `CRON_SCHEDULE` (default `30 2 * * *` — daily 02:30 guard; the
+  job itself only executes when a month is due).
 - `ml_pipeline/.env` (local, not committed): the real values the user fills in.
 - Root `.gitignore`: add `.env` (currently missing — credentials must never be committed).
   `.dockerignore` already excludes `.env` from image builds.
