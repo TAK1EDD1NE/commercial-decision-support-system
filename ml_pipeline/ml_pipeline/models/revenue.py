@@ -215,14 +215,15 @@ def compute_adaptive_weight(
     monthly_df: pd.DataFrame,
     target_col: str = "total_revenue",
     eval_months: int = 12,
-    power: float = 3.0,
+    power: float = 1.5,
 ) -> float:
     """Compute Prophet weight from recent relative model performance.
 
-    Returns weight in [0, 1] — higher means more trust in Prophet.
+    Returns weight clamped to [0.25, 0.75] — higher means more trust in Prophet.
     Compares both models' MAPE on periods where XGBoost has its own
     features (not just a Prophet fallback), then inversely weights.
-    Higher *power* makes the cutoff sharper (3.0 ~ near-hard selection).
+    *power* controls sharpness (1.5 = moderate; higher = more winner-take-all).
+    The [0.25, 0.75] clamp ensures both models always contribute to the ensemble.
     """
     if xgb_model is None:
         return 1.0
@@ -245,14 +246,15 @@ def compute_adaptive_weight(
     # Periods where XGBoost has its own prediction (not a Prophet fallback)
     both = ~np.isnan(x_preds) & (x_preds != p_preds)
     if both.sum() < 2:
-        return 1.0  # XGBoost rarely has features here — lean on Prophet
+        return 0.75  # XGBoost rarely has features here — lean on Prophet (capped)
 
     p_mape_shared = mape(y_true[both], p_preds[both])
     x_mape_shared = mape(y_true[both], x_preds[both])
 
     inv_p = 1.0 / (max(p_mape_shared, 0.01) ** power)
     inv_x = 1.0 / (max(x_mape_shared, 0.01) ** power)
-    return float(inv_p / (inv_p + inv_x))
+    raw = inv_p / (inv_p + inv_x)
+    return float(max(0.25, min(0.75, raw)))
 
 
 def train_and_forecast(monthly_df: pd.DataFrame) -> dict:
