@@ -1,0 +1,5 @@
+# Hide Streamlit's auto-generated page navigation (the app/forecast/segments/
+# discounts entries from the pages/ directory). Navigation is handled manually
+# by the "Navigation" radio in the sidebar, so only it should show.
+[client]
+showSidebarNavigation = false

@@ -31,6 +31,36 @@ def show():
             df["recommended_discount"] * 100
         )
 
+    # Search by client ID
+    with st.form("search_client"):
+        sc1, sc2 = st.columns([3, 1])
+        search_text = sc1.text_input(
+            "🔍 Search by client ID", placeholder="e.g. 2205"
+        )
+        submitted = sc2.form_submit_button("Search")
+
+    searched = None
+    if submitted and search_text.strip():
+        try:
+            cid = int(search_text.strip())
+        except ValueError:
+            st.warning("Client ID must be a number (e.g. 2205).")
+        else:
+            match = df[df["client_id"] == cid]
+            if match.empty:
+                st.warning(f"No client found with ID {cid}.")
+            else:
+                searched = match
+
+    if searched is not None:
+        row = searched.iloc[0]
+        st.success(f"Found client **{int(row['client_id'])}**")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Value Tier", row["value_tier"])
+        m2.metric("Recommended Discount", f"{row['recommended_discount_pct']:.1f}%")
+        m3.metric("Min Discount", f"{row['min_discount']:.1f}%")
+        m4.metric("Max Discount", f"{row['max_discount']:.1f}%")
+
     # Summary metrics
     col1, col2, col3 = st.columns(3)
     col1.metric("Clients with Recommendations", len(df))
@@ -69,7 +99,8 @@ def show():
     st.subheader("Client Discount Recommendations")
     display_cols = ["client_id", "value_tier", "recommended_discount_pct", "min_discount", "max_discount"]
     display_cols = [c for c in display_cols if c in filtered.columns]
-    st.dataframe(filtered[display_cols], use_container_width=True)
+    table_df = searched[display_cols] if searched is not None else filtered[display_cols]
+    st.dataframe(table_df, use_container_width=True)
 
     with open(disc_file, "rb") as f:
         st.download_button(

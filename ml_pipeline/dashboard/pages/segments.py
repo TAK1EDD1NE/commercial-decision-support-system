@@ -19,6 +19,36 @@ def show():
 
     df = pd.read_csv(seg_file)
 
+    # Search by client ID
+    with st.form("search_client"):
+        sc1, sc2 = st.columns([3, 1])
+        search_text = sc1.text_input(
+            "🔍 Search by client ID", placeholder="e.g. 2205"
+        )
+        submitted = sc2.form_submit_button("Search")
+
+    searched = None
+    if submitted and search_text.strip():
+        try:
+            cid = int(search_text.strip())
+        except ValueError:
+            st.warning("Client ID must be a number (e.g. 2205).")
+        else:
+            match = df[df["client_id"] == cid]
+            if match.empty:
+                st.warning(f"No client found with ID {cid}.")
+            else:
+                searched = match
+
+    if searched is not None:
+        row = searched.iloc[0]
+        st.success(f"Found client **{int(row['client_id'])}**")
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Value Tier", row["value_tier"])
+        m2.metric("Behavioral Cluster", row["behavioral_cluster"])
+        m3.metric("RFM (R / F / M)", f"{row['recency_score']:.0f} / {row['frequency_score']:.0f} / {row['monetary_score']:.0f}")
+        m4.metric("Total Revenue", f"{row['total_revenue']:,.0f} DZD")
+
     # Filters
     col1, col2 = st.columns(2)
     with col1:
@@ -37,9 +67,17 @@ def show():
     # KPI cards
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
     kpi1.metric("Total Clients", len(filtered))
-    kpi2.metric("Avg RFM Score", f"{filtered['rfm_score'].mean():.1f}")
-    kpi3.metric("Avg Revenue", f"{filtered['total_revenue'].mean():,.0f} DZD")
-    kpi4.metric("Avg Volume", f"{filtered['total_volume'].mean():.0f} T")
+    kpi2.metric("Avg Revenue", f"{filtered['total_revenue'].mean():,.0f} DZD")
+    kpi3.metric("Avg Volume", f"{filtered['total_volume'].mean():.0f} T")
+    kpi4.metric("Avg Invoice Count", f"{filtered['invoice_count'].mean():.0f}")
+
+    # RFM scores — three components instead of a single composite
+    st.subheader("RFM Scores")
+    st.caption("Recency, Frequency and Monetary, each scored 0–100 (higher is better).")
+    r1, r2, r3 = st.columns(3)
+    r1.metric("Recency (R)", f"{filtered['recency_score'].mean():.1f}")
+    r2.metric("Frequency (F)", f"{filtered['frequency_score'].mean():.1f}")
+    r3.metric("Monetary (M)", f"{filtered['monetary_score'].mean():.1f}")
 
     # Tier distribution
     st.subheader("Value Tier Distribution")
@@ -59,10 +97,12 @@ def show():
     st.subheader("Client Details")
     display_cols = [
         "client_id", "value_tier", "behavioral_cluster", "rfm_score",
+        "recency_score", "frequency_score", "monetary_score",
         "revenue_level", "total_revenue", "total_volume",
     ]
     display_cols = [c for c in display_cols if c in filtered.columns]
-    st.dataframe(filtered[display_cols], use_container_width=True)
+    table_df = searched[display_cols] if searched is not None else filtered[display_cols]
+    st.dataframe(table_df, use_container_width=True)
 
     with open(seg_file, "rb") as f:
         st.download_button(

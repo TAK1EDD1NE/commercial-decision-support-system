@@ -165,6 +165,7 @@ def run_segmentation(client_features: pd.DataFrame, output_dir: str | Path = Non
     # Select output columns
     output_cols = [
         "client_id", "value_tier", "behavioral_cluster", "rfm_score",
+        "recency_score", "frequency_score", "monetary_score",
         "revenue_level", "total_revenue", "total_volume", "invoice_count",
         "recency_months", "frequency",
     ]
