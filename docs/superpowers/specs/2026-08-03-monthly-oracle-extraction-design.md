@@ -164,7 +164,7 @@ The marker is `outputs/.last_extract`, written only after extract **and** the fu
 Failure before the marker → the next check re-runs the job. All output goes to `./logs`
 (`monthly.log`, `guard.log`), visible on the host.
 
-Manual override: `docker compose exec scheduler /app/scripts/monthly_job.sh --force`.
+Manual override: `docker compose exec scheduler python /app/scripts/monthly_job.py --force`.
 
 ## Error handling
 
@@ -213,7 +213,7 @@ Manual validation steps (documented in the plan): fill `.env`, run
 |---|---|
 | `ml_pipeline/ml_pipeline/extraction.py` | new — DB layer |
 | `ml_pipeline/scripts/extract_oracle.py` | new — CLI |
-| `ml_pipeline/scripts/monthly_job.sh` | new — guard script (cron) |
+| `ml_pipeline/scripts/monthly_job.py` | new — guard script (cron) |
 | `ml_pipeline/run.py` | modify — `--extract` / `--full` flags |
 | `ml_pipeline/Dockerfile.scheduler` | new — cron image |
 | `ml_pipeline/docker-compose.yml` | modify — add `scheduler`, tag `pipeline` image |
