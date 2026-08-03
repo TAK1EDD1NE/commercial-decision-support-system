@@ -10,11 +10,11 @@ OUTPUTS_DIR = Path(__file__).resolve().parents[2] / "outputs" / "segments"
 
 
 def show():
-    st.title("👥 Client Segmentation")
+    st.title("👥 Segmentation clients")
 
     seg_file = OUTPUTS_DIR / "client_segments_latest.csv"
     if not seg_file.exists():
-        st.warning("No segmentation data found. Run the pipeline first.")
+        st.warning("Aucune donnée de segmentation trouvée. Exécutez le pipeline d'abord.")
         return
 
     df = pd.read_csv(seg_file)
@@ -23,78 +23,78 @@ def show():
     with st.form("search_client"):
         sc1, sc2 = st.columns([3, 1])
         search_text = sc1.text_input(
-            "🔍 Search by client ID", placeholder="e.g. 2205"
+            "🔍 Recherche par ID client", placeholder="ex. 2205"
         )
-        submitted = sc2.form_submit_button("Search")
+        submitted = sc2.form_submit_button("Rechercher")
 
     searched = None
     if submitted and search_text.strip():
         try:
             cid = int(search_text.strip())
         except ValueError:
-            st.warning("Client ID must be a number (e.g. 2205).")
+            st.warning("L'ID client doit être un nombre (ex. 2205).")
         else:
             match = df[df["client_id"] == cid]
             if match.empty:
-                st.warning(f"No client found with ID {cid}.")
+                st.warning(f"Aucun client trouvé avec l'ID {cid}.")
             else:
                 searched = match
 
     if searched is not None:
         row = searched.iloc[0]
-        st.success(f"Found client **{int(row['client_id'])}**")
+        st.success(f"Client **{int(row['client_id'])}** trouvé")
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Value Tier", row["value_tier"])
-        m2.metric("Behavioral Cluster", row["behavioral_cluster"])
+        m1.metric("Catégorie de valeur", row["value_tier"])
+        m2.metric("Cluster comportemental", row["behavioral_cluster"])
         m3.metric("RFM (R / F / M)", f"{row['recency_score']:.0f} / {row['frequency_score']:.0f} / {row['monetary_score']:.0f}")
-        m4.metric("Total Revenue", f"{row['total_revenue']:,.0f} DZD")
+        m4.metric("Revenu total", f"{row['total_revenue']:,.0f} DZD")
 
     # Filters
     col1, col2 = st.columns(2)
     with col1:
-        tiers = ["All"] + sorted(df["value_tier"].unique().tolist())
-        selected_tier = st.selectbox("Filter by Value Tier", tiers)
+        tiers = ["Tous"] + sorted(df["value_tier"].unique().tolist())
+        selected_tier = st.selectbox("Filtrer par catégorie de valeur", tiers)
     with col2:
-        clusters = ["All"] + sorted(df["behavioral_cluster"].unique().tolist())
-        selected_cluster = st.selectbox("Filter by Behavioral Cluster", clusters)
+        clusters = ["Tous"] + sorted(df["behavioral_cluster"].unique().tolist())
+        selected_cluster = st.selectbox("Filtrer par cluster comportemental", clusters)
 
     filtered = df.copy()
-    if selected_tier != "All":
+    if selected_tier != "Tous":
         filtered = filtered[filtered["value_tier"] == selected_tier]
-    if selected_cluster != "All":
+    if selected_cluster != "Tous":
         filtered = filtered[filtered["behavioral_cluster"] == selected_cluster]
 
     # KPI cards
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-    kpi1.metric("Total Clients", len(filtered))
-    kpi2.metric("Avg Revenue", f"{filtered['total_revenue'].mean():,.0f} DZD")
-    kpi3.metric("Avg Volume", f"{filtered['total_volume'].mean():.0f} T")
-    kpi4.metric("Avg Invoice Count", f"{filtered['invoice_count'].mean():.0f}")
+    kpi1.metric("Total clients", len(filtered))
+    kpi2.metric("Revenu moyen", f"{filtered['total_revenue'].mean():,.0f} DZD")
+    kpi3.metric("Volume moyen", f"{filtered['total_volume'].mean():.0f} T")
+    kpi4.metric("Nb de factures moyen", f"{filtered['invoice_count'].mean():.0f}")
 
     # RFM scores — three components instead of a single composite
-    st.subheader("RFM Scores")
-    st.caption("Recency, Frequency and Monetary, each scored 0–100 (higher is better).")
+    st.subheader("Scores RFM")
+    st.caption("Récence, Fréquence et Valeur monétaire, chacune notée de 0 à 100 (plus c'est élevé, mieux c'est).")
     r1, r2, r3 = st.columns(3)
-    r1.metric("Recency (R)", f"{filtered['recency_score'].mean():.1f}")
-    r2.metric("Frequency (F)", f"{filtered['frequency_score'].mean():.1f}")
-    r3.metric("Monetary (M)", f"{filtered['monetary_score'].mean():.1f}")
+    r1.metric("Récence (R)", f"{filtered['recency_score'].mean():.1f}")
+    r2.metric("Fréquence (F)", f"{filtered['frequency_score'].mean():.1f}")
+    r3.metric("Valeur monétaire (M)", f"{filtered['monetary_score'].mean():.1f}")
 
     # Tier distribution
-    st.subheader("Value Tier Distribution")
+    st.subheader("Répartition par catégorie de valeur")
     tier_counts = df["value_tier"].value_counts().reset_index()
-    tier_counts.columns = ["Tier", "Count"]
-    fig1 = px.pie(tier_counts, values="Count", names="Tier", title="Client Value Tiers")
+    tier_counts.columns = ["Catégorie", "Nombre"]
+    fig1 = px.pie(tier_counts, values="Nombre", names="Catégorie", title="Catégories de valeur des clients")
     st.plotly_chart(fig1, use_container_width=True)
 
     # Cluster distribution
-    st.subheader("Behavioral Cluster Distribution")
+    st.subheader("Répartition par cluster comportemental")
     cluster_counts = df["behavioral_cluster"].value_counts().reset_index()
-    cluster_counts.columns = ["Cluster", "Count"]
-    fig2 = px.bar(cluster_counts, x="Cluster", y="Count", title="Behavioral Clusters")
+    cluster_counts.columns = ["Cluster", "Nombre"]
+    fig2 = px.bar(cluster_counts, x="Cluster", y="Nombre", title="Clusters comportementaux")
     st.plotly_chart(fig2, use_container_width=True)
 
     # Client table
-    st.subheader("Client Details")
+    st.subheader("Détails des clients")
     display_cols = [
         "client_id", "value_tier", "behavioral_cluster", "rfm_score",
         "recency_score", "frequency_score", "monetary_score",
@@ -106,7 +106,7 @@ def show():
 
     with open(seg_file, "rb") as f:
         st.download_button(
-            "⬇ Download Segments CSV",
+            "⬇ Télécharger le CSV des segments",
             data=f,
             file_name="client_segments_latest.csv",
             mime="text/csv",
