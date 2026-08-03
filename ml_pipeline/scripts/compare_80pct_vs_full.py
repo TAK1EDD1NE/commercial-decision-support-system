@@ -77,6 +77,7 @@ m80.add_seasonality('quarterly', 91.25, 5)
 m80.fit(pdf80)
 future80 = m80.make_future_dataframe(periods=len(test_20) + 1, freq='MS')  # test + july
 fc80 = m80.predict(future80)
+fc80 = fc80.merge(pdf80, on='ds', how='left').rename(columns={'y': 'actual'})
 
 prophet_jul_80 = float(fc80[fc80['ds'] == jul_month]['yhat'].values[0])
 prophet_lower_80 = float(fc80[fc80['ds'] == jul_month]['yhat_lower'].values[0])
@@ -91,13 +92,8 @@ xm80.fit(xd80[feat].values, xd80[target].values)
 # Predict July 2026 using full history for features (legitimate: model trained on 80%, features from known data)
 xgb_jul_80 = float(xm80.predict(full_jul_vector)[0])
 
-# Compute adaptive weight using only the 80% training data
-from ml_pipeline.models.revenue import compute_adaptive_weight
-try:
-    pw80 = float(compute_adaptive_weight(fc80, xm80, train_80, target_col=target))
-except Exception as e:
-    pw80 = 0.5
-    print(f"  Weight computation warning: {e}")
+# Fixed 50/50 blend — Prophet and XGBoost each get equal weight
+pw80 = 0.5
 
 ens_jul_80 = pw80 * prophet_jul_80 + (1 - pw80) * xgb_jul_80
 
@@ -138,6 +134,7 @@ m100.add_seasonality('quarterly', 91.25, 5)
 m100.fit(pdf100)
 future100 = m100.make_future_dataframe(1, freq='MS')
 fc100 = m100.predict(future100)
+fc100 = fc100.merge(pdf100, on='ds', how='left').rename(columns={'y': 'actual'})
 
 prophet_jul_100 = float(fc100[fc100['ds'] == jul_month]['yhat'].values[0])
 prophet_lower_100 = float(fc100[fc100['ds'] == jul_month]['yhat_lower'].values[0])
@@ -151,7 +148,7 @@ xm100.fit(xd100[feat].values, xd100[target].values)
 
 xgb_jul_100 = float(xm100.predict(full_jul_vector)[0])
 
-pw100 = float(compute_adaptive_weight(fc100, xm100, df, target_col=target))
+pw100 = 0.5  # Fixed 50/50 blend
 ens_jul_100 = pw100 * prophet_jul_100 + (1 - pw100) * xgb_jul_100
 
 print(f"\n  July 2026 prediction:")

@@ -16,6 +16,18 @@ ml_pipeline/feature_store/
 # Outputs (model results)
 ml_pipeline/outputs/
 
+# Stray root outputs dir (from an early run; real results live in ml_pipeline/outputs/)
+/outputs/
+
+# Scheduler cron logs (host mount for the scheduler container)
+ml_pipeline/logs/
+
+# Docker image transfer bundles
+*.tar.gz
+
+# Test cache
+.pytest_cache/
+
 # IDE
 .vscode/
 .idea/
