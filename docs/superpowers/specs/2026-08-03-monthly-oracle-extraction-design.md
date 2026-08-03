@@ -18,7 +18,7 @@ at the end of each month.
 | Topic | Decision |
 |---|---|
 | Trigger | Always-on scheduler container (Approach A — the scheduler runs the job itself, no Docker socket) |
-| DB connection | Host + port + service name, via `python-oracledb` thin mode; credentials in a local `.env` |
+| DB connection | Host + port + service name, via `oracledb` thin mode; credentials in a local `.env` |
 | Extract scope | Incremental by default — only rows newer than what is already in each CSV |
 | Full re-extract start | **2016-01-01** (the beginning of the data — current `factures.csv` already has rows back to 2016) |
 | Schedule | Runs once per month on the 1st (data for the finished month is final). Implemented as a daily guard that fires the job only when a month is due — so a missed run self-heals. `CRON_SCHEDULE` sets the guard's cadence. |
@@ -217,7 +217,7 @@ Manual validation steps (documented in the plan): fill `.env`, run
 | `ml_pipeline/run.py` | modify — `--extract` / `--full` flags |
 | `ml_pipeline/Dockerfile.scheduler` | new — cron image |
 | `ml_pipeline/docker-compose.yml` | modify — add `scheduler`, tag `pipeline` image |
-| `ml_pipeline/requirements.txt` | modify — add `python-oracledb`, `python-dotenv` |
+| `ml_pipeline/requirements.txt` | modify — add `oracledb`, `python-dotenv` |
 | `ml_pipeline/.env.example` | new — documented env template |
 | `ml_pipeline/ml_pipeline/config.py` | modify — `EXTRACT_START_DATE` |
 | `tests/test_extraction.py` | new — unit tests |

@@ -4,9 +4,9 @@
 
 **Goal:** Automate the monthly cycle so a Docker scheduler extracts new rows from the Oracle `VENTEPROD` schema into `data/` CSVs and runs the ML pipeline, with no human steps.
 
-**Architecture:** A new `scheduler` Docker service (the pipeline image + a cron daemon) runs a daily guard script. The guard executes `run.py --extract` once per month (self-healing if a run is missed). Extraction uses `python-oracledb` thin mode, pulls only rows newer than each CSV's current max date (incremental), appends and dedupes on primary key, and writes CSVs in the exact format the pipeline loader reads. A `--full` flag re-extracts everything from 2016-01-01.
+**Architecture:** A new `scheduler` Docker service (the pipeline image + a cron daemon) runs a daily guard script. The guard executes `run.py --extract` once per month (self-healing if a run is missed). Extraction uses `oracledb` thin mode, pulls only rows newer than each CSV's current max date (incremental), appends and dedupes on primary key, and writes CSVs in the exact format the pipeline loader reads. A `--full` flag re-extracts everything from 2016-01-01.
 
-**Tech Stack:** Python 3.11+, python-oracledb (thin mode), pandas, Docker Compose, cron.
+**Tech Stack:** Python 3.11+, oracledb (thin mode), pandas, Docker Compose, cron.
 
 Spec: `docs/superpowers/specs/2026-08-03-monthly-oracle-extraction-design.md`
 
@@ -19,7 +19,7 @@ Spec: `docs/superpowers/specs/2026-08-03-monthly-oracle-extraction-design.md`
 - Scheduler guard rule: a job is due when the marker is missing, older than 27 days, or in a different month than today.
 - The scheduler mounts `./data` read-write; the dashboard keeps `./outputs` read-only. The Docker socket is never mounted.
 - Backwards compatibility: plain `python run.py` still runs the pipeline without extraction.
-- All pytest commands run from `ml_pipeline/` (`cd ml_pipeline`), and require `python -m pip install python-oracledb python-dotenv` (covered by `pip install -r requirements.txt`).
+- All pytest commands run from `ml_pipeline/` (`cd ml_pipeline`), and require `python -m pip install oracledb python-dotenv` (covered by `pip install -r requirements.txt`).
 
 ---
 
@@ -49,14 +49,14 @@ EXTRACT_START_DATE = "2016-01-01"
 Append to `ml_pipeline/requirements.txt`:
 
 ```
-python-oracledb>=2.0
+oracledb>=2.0
 python-dotenv>=1.0
 ```
 
 - [ ] **Step 3: Install the new dependencies**
 
 Run: `python -m pip install -r requirements.txt`
-Expected: installs `python-oracledb` and `python-dotenv`.
+Expected: installs `oracledb` and `python-dotenv`.
 
 - [ ] **Step 4: Create `.env.example`**
 
@@ -110,7 +110,7 @@ def test_extract_start_date_parses():
 
 def test_requirements_include_db_deps():
     req = (REPO / "requirements.txt").read_text(encoding="utf-8")
-    assert "python-oracledb" in req
+    assert "oracledb" in req
     assert "python-dotenv" in req
 
 
