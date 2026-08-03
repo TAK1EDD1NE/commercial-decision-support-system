@@ -19,3 +19,6 @@ ml_pipeline/outputs/
 # IDE
 .vscode/
 .idea/
+
+# Local environment (secrets)
+.env

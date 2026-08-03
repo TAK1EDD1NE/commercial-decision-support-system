@@ -142,6 +142,9 @@ TIER_THRESHOLDS = {
 # Forecast horizon in months
 FORECAST_HORIZON = 3
 
+# Oracle extraction start date (full / backfill mode)
+EXTRACT_START_DATE = "2016-01-01"
+
 # Default discount bounds (learned from data, fallback)
 DEFAULT_MIN_DISCOUNT = 0.0
 DEFAULT_MAX_DISCOUNT = 0.15
