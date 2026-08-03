@@ -17,7 +17,10 @@ import pandas as pd
 from ml_pipeline.config import CSV_FILES, DATA_DIR, EXTRACT_START_DATE
 from ml_pipeline.csvio import append_and_dedupe, watermark_from_csv, write_csv
 
-MAX_DATE_SQL = "TRUNC(SYSDATE) + 1"
+# Upper bound for every incremental pull: the start of the current month.
+# Each run therefore ingests only completed months ("data of the last month"),
+# never the partial current month. E.g. on Aug 3 a pull covers ... <= Jul 31.
+MAX_DATE_SQL = "TRUNC(SYSDATE, 'MM')"
 
 TABLE_SPECS = {
     "clients": {
@@ -29,7 +32,7 @@ TABLE_SPECS = {
 SELECT ID AS CLIENT_ID, CODE, NATURE, SECTEUR_ACTIVITE, DATE_CREATION,
        SOLDE_TERME, SOLDE_AVANCE, BLOCKED, EXONHORED
 FROM   VENTEPROD.CLIENT
-WHERE  DATE_CREATION >= :watermark AND DATE_CREATION < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_CREATION >= :watermark AND DATE_CREATION < TRUNC(SYSDATE, 'MM')""",
     },
     "projets": {
         "incremental": True,
@@ -42,7 +45,7 @@ SELECT PROJET_ID, CLIENT_ID, SEGMENT_ACTIVITE, WILAYA, DATE_CREATION, DATE_DEBUT
        TOT_QT_LIVREE, BESOIN_EXPRIME_CLINKER, BESOIN_ACCORDE_CLINKER,
        TOT_QT_PROGRAMMEE_CLINKER, TOT_QT_LIVREE_CLINKER, RISTOURNE, BLOQUED, VALIDE
 FROM   VENTEPROD.PROJET
-WHERE  DATE_CREATION >= :watermark AND DATE_CREATION < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_CREATION >= :watermark AND DATE_CREATION < TRUNC(SYSDATE, 'MM')""",
     },
     "commandes": {
         "incremental": True,
@@ -53,7 +56,7 @@ WHERE  DATE_CREATION >= :watermark AND DATE_CREATION < TRUNC(SYSDATE) + 1""",
 SELECT COMMANDE_ID, PROJET_ID, PRODUIT_ID, PROGRAMME_ID, DATE_COMMANDE, MODE_PAIEMENT,
        QT_SAC, QT_VRAC, QT_SACL, QT_VRACL, QT_CLINKER, QT_CLINKERL
 FROM   VENTEPROD.COMMANDE
-WHERE  DATE_COMMANDE >= :watermark AND DATE_COMMANDE < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_COMMANDE >= :watermark AND DATE_COMMANDE < TRUNC(SYSDATE, 'MM')""",
     },
     "factures": {
         "incremental": True,
@@ -65,7 +68,7 @@ SELECT FACTURE_ID, CLIENT_ID, COMMANDE_ID, DATE_FACTURE, TYPE_FACTURE, MODE_PAIE
        NATURE_PAIEMENT, ANNULLE, QT_SAC, QT_VRAC, QT_CLINKER, MONTANT, MONTANT_TVA,
        MONTANT_TTC, MONTANT_TIMBRE, MONTANT_REMISE, PU, FACT_RISTOURNE, FACT_BONUS
 FROM   VENTEPROD.FACTURE
-WHERE  DATE_FACTURE >= :watermark AND DATE_FACTURE < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_FACTURE >= :watermark AND DATE_FACTURE < TRUNC(SYSDATE, 'MM')""",
     },
     "produits": {
         "incremental": False,
@@ -86,7 +89,7 @@ SELECT PROGRAMME_ID, ANNEE, MOIS, DU, AU, DEPOT, CADENCE_SAC, CADENCE_VRAC,
        CADENCE_CLINKER, TOT_SAC_PROG, TOT_SAC_LIV, TOT_VRAC_PROG, TOT_VRAC_LIV,
        TOT_CLINKER_PROG, TOT_CLINKER_LIV
 FROM   VENTEPROD.PROGRAMME
-WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE) + 1""",
+WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE, 'MM')""",
     },
     "remises": {
         "incremental": True,
@@ -96,7 +99,7 @@ WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE) + 1""",
         "sql": """
 SELECT REMISE_ID_PK, PRODUIT_FK, SECTEUR_ACTIVITE_FK, DU, AU, POURCENT, ORDRE, VALIDE
 FROM   VENTEPROD.REMISES
-WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE) + 1""",
+WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE, 'MM')""",
     },
     "ristournes": {
         "incremental": True,
@@ -107,7 +110,7 @@ WHERE  DU >= :watermark AND DU < TRUNC(SYSDATE) + 1""",
 SELECT RIST_PERIODE_PK, PRODUIT_FK, SECTEUR_ACTIVITE_FK, BAREM_FK, ANNEE, MOIS,
        DATE_CACULE, CUMUL_MOIS, VALIDE
 FROM   VENTEPROD.RIST_RISTOURNE
-WHERE  DATE_CACULE >= :watermark AND DATE_CACULE < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_CACULE >= :watermark AND DATE_CACULE < TRUNC(SYSDATE, 'MM')""",
     },
     "ristournes_bar": {
         "incremental": False,
@@ -138,7 +141,7 @@ SELECT rcc.PK_RIST_CALCULE_ID, rcc.CLIENT_ID_FK AS CLIENT_ID, rcc.RISTOURNE_FK,
        rcc.QT_RIST_CUMUL, rcc.TAUX_MOY, rcc.PU, rcc.VAL_HT_CUMULEE
 FROM   VENTEPROD.RIST_CLIENT_CALCULE rcc
 JOIN   VENTEPROD.RIST_RISTOURNE rr ON rr.RIST_PERIODE_PK = rcc.RISTOURNE_FK
-WHERE  rr.DATE_CACULE >= :watermark AND rr.DATE_CACULE < TRUNC(SYSDATE) + 1""",
+WHERE  rr.DATE_CACULE >= :watermark AND rr.DATE_CACULE < TRUNC(SYSDATE, 'MM')""",
     },
     "ristournes_client_calc_det": {
         "incremental": True,
@@ -153,7 +156,7 @@ SELECT rccd.RIST_CLIENT_CALC_DET_ID, rccd.RIST_CLIENT_CALC_FK, rccd.NUM_ORDRE,
 FROM   VENTEPROD.RIST_CLIENT_CALCULE_DETAIL rccd
 JOIN   VENTEPROD.RIST_CLIENT_CALCULE rcc ON rcc.PK_RIST_CALCULE_ID = rccd.RIST_CLIENT_CALC_FK
 JOIN   VENTEPROD.RIST_RISTOURNE rr ON rr.RIST_PERIODE_PK = rcc.RISTOURNE_FK
-WHERE  rr.DATE_CACULE >= :watermark AND rr.DATE_CACULE < TRUNC(SYSDATE) + 1""",
+WHERE  rr.DATE_CACULE >= :watermark AND rr.DATE_CACULE < TRUNC(SYSDATE, 'MM')""",
     },
     "bonus": {
         "incremental": True,
@@ -163,7 +166,7 @@ WHERE  rr.DATE_CACULE >= :watermark AND rr.DATE_CACULE < TRUNC(SYSDATE) + 1""",
         "sql": """
 SELECT RIST_REMISE_BONUS_PK, ANNEE, MOIS, DATE_CACULE, SEUIL, TAUX, VALIDE
 FROM   VENTEPROD.BONUS_REMISE_BONUS
-WHERE  DATE_CACULE >= :watermark AND DATE_CACULE < TRUNC(SYSDATE) + 1""",
+WHERE  DATE_CACULE >= :watermark AND DATE_CACULE < TRUNC(SYSDATE, 'MM')""",
     },
     "bonus_client_calc": {
         "incremental": True,
@@ -176,7 +179,7 @@ SELECT bcc.BONUS_CLIENT_CALCULE_PK, bcc.CLIENT_ID_FK AS CLIENT_ID, bcc.BONUS_REM
        bcc.VAL_HT_BONUS_CUMULE, bcc.VAL_HT_REALISE, bcc.VAL_TTC_REALISE
 FROM   VENTEPROD.BONUS_CLIENT_CALCULE bcc
 JOIN   VENTEPROD.BONUS_REMISE_BONUS brb ON brb.RIST_REMISE_BONUS_PK = bcc.BONUS_REMISE_BONUS_FK
-WHERE  brb.DATE_CACULE >= :watermark AND brb.DATE_CACULE < TRUNC(SYSDATE) + 1""",
+WHERE  brb.DATE_CACULE >= :watermark AND brb.DATE_CACULE < TRUNC(SYSDATE, 'MM')""",
     },
     "nature_client": {
         "incremental": False,

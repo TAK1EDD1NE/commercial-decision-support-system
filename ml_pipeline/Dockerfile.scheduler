@@ -1,0 +1,15 @@
+# Scheduler image — extends the pipeline image with a cron daemon that runs the
+# monthly guard (scripts/monthly_job.py) on schedule.
+FROM gica-ml-pipeline:latest
+
+RUN apt-get update && apt-get install -y --no-install-recommends cron \
+    && rm -rf /var/lib/apt/lists/*
+
+# The base image only ships ml_pipeline/ and run.py; the guard CLI lives in
+# scripts/, so it must be copied in for cron (which runs /app/scripts/monthly_job.py).
+COPY scripts/monthly_job.py /app/scripts/monthly_job.py
+
+COPY scripts/scheduler_entrypoint.sh /usr/local/bin/scheduler_entrypoint.sh
+RUN chmod +x /usr/local/bin/scheduler_entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/scheduler_entrypoint.sh"]

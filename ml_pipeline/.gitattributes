@@ -1,0 +1,7 @@
+# The scheduler runs a cron entrypoint inside a container. CRLF checkout on
+# Windows would corrupt the shebang and the crontab line, so shell scripts
+# must always round-trip with LF line endings.
+*.sh text eol=lf
+
+# Keep Dockerfiles consistent with the shell scripts they execute.
+Dockerfile* text eol=lf

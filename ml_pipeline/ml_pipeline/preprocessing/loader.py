@@ -23,10 +23,15 @@ def load_csv(path: Path, rename_map: dict | None = None, date_cols: list[str] | 
         for col in date_cols:
             if col in df.columns:
                 df[col] = pd.to_datetime(df[col], format=DATE_FORMAT, errors="coerce")
-    # Convert numeric columns
+    # Convert numeric columns. pandas removed errors="ignore" from to_numeric in
+    # 2.3, so reproduce it: only coerce the column if every value converts,
+    # otherwise leave the original string column untouched.
     for col in df.columns:
         if col not in (date_cols or []):
-            df[col] = pd.to_numeric(df[col], errors="ignore")
+            try:
+                df[col] = pd.to_numeric(df[col])
+            except (ValueError, TypeError):
+                pass
     return df
 
 

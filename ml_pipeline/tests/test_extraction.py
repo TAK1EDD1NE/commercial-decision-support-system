@@ -38,6 +38,16 @@ def test_table_specs_cover_config():
     assert set(CSV_FILES) == set(TABLE_SPECS)
 
 
+def test_incremental_specs_cut_off_at_month_start():
+    """Incremental pulls must only ingest completed months: rows strictly before
+    the 1st of the current month, never the partial current month."""
+    for name, spec in TABLE_SPECS.items():
+        if not spec["incremental"]:
+            continue
+        assert "TRUNC(SYSDATE, 'MM')" in spec["sql"], name
+        assert "TRUNC(SYSDATE) + 1" not in spec["sql"], name
+
+
 def test_incremental_specs_bind_watermark_reference_do_not():
     for name, spec in TABLE_SPECS.items():
         has_wm = ":watermark" in spec["sql"]
