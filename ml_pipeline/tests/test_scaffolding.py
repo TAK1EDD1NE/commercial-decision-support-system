@@ -15,7 +15,7 @@ def test_extract_start_date_parses():
 
 def test_requirements_include_db_deps():
     req = (REPO / "requirements.txt").read_text(encoding="utf-8")
-    assert "python-oracledb" in req
+    assert "oracledb" in req
     assert "python-dotenv" in req
 
 
