@@ -1,0 +1,54 @@
+{
+  "model": "Prophet + XGBoost ensemble",
+  "weight_formula": "power=1.5 + clamp [0.25, 0.75]",
+  "training": {
+    "months": 126,
+    "range": "2016-01-01 to 2026-06-01"
+  },
+  "prediction_month": "2026-07",
+  "note": "All July 2026 data removed from stores. Pure prediction.",
+  "total_revenue": {
+    "prophet": 442235757.0,
+    "xgboost": 442235757.0,
+    "ensemble": 442235757.0,
+    "prophet_weight": 0.43332792313814805,
+    "metrics": {
+      "mae": 115977938.74,
+      "mape": 37.73,
+      "rmse": 129016093.18
+    }
+  },
+  "sac_revenue": {
+    "prophet": 210452418.16,
+    "xgboost": 210452418.16,
+    "ensemble": 210452418.16,
+    "prophet_weight": 0.47859759195635576,
+    "metrics": {
+      "mae": 35121245.98,
+      "mape": 23.06,
+      "rmse": 40717141.95
+    }
+  },
+  "vrac_revenue": {
+    "prophet": 216745475.42,
+    "xgboost": 216745475.42,
+    "ensemble": 216745475.42,
+    "prophet_weight": 0.3745342835189407,
+    "metrics": {
+      "mae": 42815391.16,
+      "mape": 37.65,
+      "rmse": 55897790.63
+    }
+  },
+  "clinker_revenue": {
+    "prophet": 66909243.39,
+    "xgboost": 66909243.39,
+    "ensemble": 66909243.39,
+    "prophet_weight": 0.7015710314380311,
+    "metrics": {
+      "mae": 53573678.45,
+      "mape": 54.94,
+      "rmse": 59074235.51
+    }
+  }
+}

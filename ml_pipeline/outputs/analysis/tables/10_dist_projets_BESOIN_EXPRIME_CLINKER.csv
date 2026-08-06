@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+projets,BESOIN_EXPRIME_CLINKER,10188.0,140.685119748724,2186.685798054083,0.0,0.0,0.0,0.0,0.0,0.0,60000.0,11,0.1,10127,99.3

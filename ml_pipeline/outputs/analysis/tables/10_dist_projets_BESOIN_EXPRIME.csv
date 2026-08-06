@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+projets,BESOIN_EXPRIME,10199.0,1755.2314932836553,11505.80747616646,0.0,240.0,720.0,1660.0,3500.0,30000.0,360000.0,0,0.0,63,0.6

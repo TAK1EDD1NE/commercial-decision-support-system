@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+factures,fact_bonus,285884.0,3.1481300107736004e-05,0.005610741408364639,0.0,0.0,0.0,0.0,0.0,0.0,1.0,260525,47.7,285875,52.3

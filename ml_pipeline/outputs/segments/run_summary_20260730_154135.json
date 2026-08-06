@@ -1,0 +1,18 @@
+{
+  "model": "client_segmentation",
+  "n_clients": 3633,
+  "tier_distribution": {
+    "Bronze": 1454,
+    "Silver": 1090,
+    "Gold": 726,
+    "Platinum": 363
+  },
+  "cluster_distribution": {
+    "Occasional buyers": 2348,
+    "Low-activity": 970,
+    "Regular clients": 290,
+    "High-value clients": 24,
+    "Top clients": 1
+  },
+  "run_timestamp": "2026-07-30T15:41:35.892470"
+}

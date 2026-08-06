@@ -9,14 +9,7 @@ Data/
 data collection/
 ml_pipeline/data/
 
-# Model artifacts
-ml_pipeline/models_saved/
 
-# Feature store (generated Parquet files)
-ml_pipeline/feature_store/
-
-# Outputs (model results)
-ml_pipeline/outputs/
 
 # Stray root outputs dir (from an early run; real results live in ml_pipeline/outputs/)
 /outputs/

@@ -1,0 +1,2 @@
+run_timestamp,tables_processed,cleaning_rules_applied
+2026-07-17T14:46:14.238332,"['clients', 'commandes', 'factures', 'produits', 'projets', 'programmes', 'remises', 'ristournes', 'ristournes_bar', 'ristournes_bar_ligne', 'ristournes_client_calc', 'ristournes_client_calc_det', 'bonus', 'bonus_client_calc', 'nature_client', 'secterus', 'segments']",9

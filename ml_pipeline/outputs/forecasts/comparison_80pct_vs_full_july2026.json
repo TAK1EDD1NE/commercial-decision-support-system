@@ -1,0 +1,82 @@
+{
+  "note": "July 2026 pure prediction \u2014 data removed from stores",
+  "features": [
+    "revenue_lag_1m",
+    "sac_lag_1m",
+    "vrac_lag_1m",
+    "clinker_lag_1m",
+    "revenue_lag_3m",
+    "sac_lag_3m",
+    "vrac_lag_3m",
+    "clinker_lag_3m",
+    "revenue_lag_6m",
+    "sac_lag_6m",
+    "vrac_lag_6m",
+    "clinker_lag_6m",
+    "revenue_lag_12m",
+    "sac_lag_12m",
+    "vrac_lag_12m",
+    "clinker_lag_12m",
+    "revenue_ma_3m",
+    "revenue_std_3m",
+    "revenue_ma_6m",
+    "revenue_std_6m",
+    "month_num",
+    "quarter",
+    "year"
+  ],
+  "feature_values_july": {
+    "revenue_lag_1m": 296511564.16,
+    "sac_lag_1m": 137204060.17,
+    "vrac_lag_1m": 107883006.99,
+    "clinker_lag_1m": 51424497.0,
+    "revenue_lag_3m": 423150487.84,
+    "sac_lag_3m": 210806240.35,
+    "vrac_lag_3m": 172213758.95,
+    "clinker_lag_3m": 40130488.54,
+    "revenue_lag_6m": 323545617.96,
+    "sac_lag_6m": 172339814.47,
+    "vrac_lag_6m": 151205803.49,
+    "clinker_lag_6m": 0.0,
+    "revenue_lag_12m": 595067607.05,
+    "sac_lag_12m": 273419576.81,
+    "vrac_lag_12m": 309509010.24,
+    "clinker_lag_12m": 12139020.0,
+    "revenue_ma_3m": 416130647.06,
+    "revenue_std_3m": 116268208.22,
+    "revenue_ma_6m": 352393047.98,
+    "revenue_std_6m": 107062748.23,
+    "month_num": 7.0,
+    "quarter": 3.0,
+    "year": 2026.0
+  },
+  "case_1_80_percent_training": {
+    "train_range": "2016-01-01 to 2024-04-01",
+    "test_range": "2024-05-01 to 2026-06-01",
+    "test_prophet_mape": 31.87,
+    "test_xgboost_mape": 14.82,
+    "prophet_weight": 0.5,
+    "july_2026": {
+      "prophet": 325206157.54,
+      "prophet_ci_95": [
+        208898052.67,
+        438401388.49
+      ],
+      "xgboost": 546999872.0,
+      "ensemble": 436103014.77
+    }
+  },
+  "case_2_full_training": {
+    "train_range": "2016-01-01 to 2026-06-01",
+    "prophet_weight": 0.5,
+    "july_2026": {
+      "prophet": 416206724.45,
+      "prophet_ci_95": [
+        278383671.88,
+        549080829.92
+      ],
+      "xgboost": 472114880.0,
+      "ensemble": 444160802.22
+    }
+  }
+}

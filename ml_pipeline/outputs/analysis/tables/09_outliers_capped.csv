@@ -1,0 +1,7 @@
+table,column,before_max,after_max,capped
+factures,montant,396996786.52,266933.65,5457
+factures,montant_ttc,472428675.96,317387.54,5459
+factures,montant_tva,75429389.44,50609.23,5465
+factures,pu,8465.4,6428.2,11
+clients,solde_terme,5278834.07,0.0,12
+clients,solde_avance,180887334.8,99827.56,129

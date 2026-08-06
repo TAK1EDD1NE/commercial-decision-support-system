@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+projets,BESOIN_ACCORDE,10199.0,1900.9057750759878,12571.17200058034,0.0,240.0,720.0,2000.0,3850.0,30000.0,360000.0,0,0.0,63,0.6

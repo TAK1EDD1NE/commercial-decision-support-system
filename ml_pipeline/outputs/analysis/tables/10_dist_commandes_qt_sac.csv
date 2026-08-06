@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+commandes,qt_sac,211940.0,24.604914126639613,85.78663095903813,0.0,20.0,20.0,20.0,60.0,400.0,2300.0,0,0.0,91515,43.2

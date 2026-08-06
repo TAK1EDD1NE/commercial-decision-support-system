@@ -1,0 +1,11 @@
+table,column,nulls_before,nulls_after,filled,note
+factures,montant_timbre,506432,0,506432,
+factures,fact_bonus,260525,0,260525,
+factures,montant_remise,106,0,106,
+factures,pu,72,0,72,
+factures,qt_clinker,9,0,9,
+factures,qt_sac,3,0,3,
+factures,qt_vrac,3,0,3,
+commandes,qt_clinker,1,0,1,
+commandes,qt_clinkerl,1,0,1,
+commandes,produit_id,211940,0,0,column was dropped

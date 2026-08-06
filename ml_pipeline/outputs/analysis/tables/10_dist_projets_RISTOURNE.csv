@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+projets,RISTOURNE,10199.0,0.010197078144916168,0.10046933589742987,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0,0.0,10095,99.0

@@ -1,0 +1,906 @@
+{
+  "total_revenue": {
+    "train": {
+      "months": 101,
+      "range": "2016-01-01 to 2024-05-01"
+    },
+    "test": {
+      "months": 25,
+      "range": "2024-06-01 to 2026-06-01"
+    },
+    "note": "July 2026 excluded from test set",
+    "prophet": {
+      "mape_pct": 23.25,
+      "train_time_s": 0.31
+    },
+    "xgboost": {
+      "mape_pct": 16.1,
+      "n_features": 23,
+      "features": [
+        "revenue_lag_1m",
+        "sac_lag_1m",
+        "vrac_lag_1m",
+        "clinker_lag_1m",
+        "revenue_lag_3m",
+        "sac_lag_3m",
+        "vrac_lag_3m",
+        "clinker_lag_3m",
+        "revenue_lag_6m",
+        "sac_lag_6m",
+        "vrac_lag_6m",
+        "clinker_lag_6m",
+        "revenue_lag_12m",
+        "sac_lag_12m",
+        "vrac_lag_12m",
+        "clinker_lag_12m",
+        "revenue_ma_3m",
+        "revenue_std_3m",
+        "revenue_ma_6m",
+        "revenue_std_6m",
+        "month_num",
+        "quarter",
+        "year"
+      ],
+      "train_time_s": 0.34
+    },
+    "ensemble": {
+      "mape_pct": 16.1,
+      "prophet_weight": 0.0
+    },
+    "monthly_predictions": [
+      {
+        "month": "2024-06-01",
+        "actual": 487927221.03,
+        "prophet": 475115863.17,
+        "xgboost": 513183808.0,
+        "ensemble": 513183806.99
+      },
+      {
+        "month": "2024-07-01",
+        "actual": 508572052.68,
+        "prophet": 409467929.85,
+        "xgboost": 523528320.0,
+        "ensemble": 523528316.98
+      },
+      {
+        "month": "2024-08-01",
+        "actual": 544487726.83,
+        "prophet": 439936628.65,
+        "xgboost": 457775360.0,
+        "ensemble": 457775359.53
+      },
+      {
+        "month": "2024-09-01",
+        "actual": 519982068.76,
+        "prophet": 447846877.92,
+        "xgboost": 517878656.0,
+        "ensemble": 517878654.15
+      },
+      {
+        "month": "2024-10-01",
+        "actual": 474639506.0,
+        "prophet": 488250817.0,
+        "xgboost": 458107744.0,
+        "ensemble": 458107744.8
+      },
+      {
+        "month": "2024-11-01",
+        "actual": 413497913.89,
+        "prophet": 416532812.8,
+        "xgboost": 425351232.0,
+        "ensemble": 425351231.77
+      },
+      {
+        "month": "2024-12-01",
+        "actual": 474916325.84,
+        "prophet": 485227095.96,
+        "xgboost": 422384672.0,
+        "ensemble": 422384673.66
+      },
+      {
+        "month": "2025-01-01",
+        "actual": 333244385.91,
+        "prophet": 427525036.51,
+        "xgboost": 376215424.0,
+        "ensemble": 376215425.36
+      },
+      {
+        "month": "2025-02-01",
+        "actual": 419491055.91,
+        "prophet": 407015472.79,
+        "xgboost": 516880768.0,
+        "ensemble": 516880765.09
+      },
+      {
+        "month": "2025-03-01",
+        "actual": 351061426.95,
+        "prophet": 420535967.75,
+        "xgboost": 381770944.0,
+        "ensemble": 381770945.03
+      },
+      {
+        "month": "2025-04-01",
+        "actual": 465766945.19,
+        "prophet": 308170530.63,
+        "xgboost": 480217888.0,
+        "ensemble": 480217883.44
+      },
+      {
+        "month": "2025-05-01",
+        "actual": 695448825.42,
+        "prophet": 332774467.57,
+        "xgboost": 536918976.0,
+        "ensemble": 536918970.59
+      },
+      {
+        "month": "2025-06-01",
+        "actual": 427736218.8,
+        "prophet": 449843755.37,
+        "xgboost": 415552768.0,
+        "ensemble": 415552768.91
+      },
+      {
+        "month": "2025-07-01",
+        "actual": 595067607.05,
+        "prophet": 387320815.13,
+        "xgboost": 670049216.0,
+        "ensemble": 670049208.51
+      },
+      {
+        "month": "2025-08-01",
+        "actual": 612151103.4,
+        "prophet": 412285546.97,
+        "xgboost": 550028992.0,
+        "ensemble": 550028988.35
+      },
+      {
+        "month": "2025-09-01",
+        "actual": 589866131.2,
+        "prophet": 427349984.39,
+        "xgboost": 561639360.0,
+        "ensemble": 561639356.44
+      },
+      {
+        "month": "2025-10-01",
+        "actual": 546576802.1,
+        "prophet": 468400577.64,
+        "xgboost": 559333824.0,
+        "ensemble": 559333821.59
+      },
+      {
+        "month": "2025-11-01",
+        "actual": 476220724.26,
+        "prophet": 395888394.96,
+        "xgboost": 550834304.0,
+        "ensemble": 550834299.9
+      },
+      {
+        "month": "2025-12-01",
+        "actual": 552686178.13,
+        "prophet": 461933664.07,
+        "xgboost": 543439936.0,
+        "ensemble": 543439933.84
+      },
+      {
+        "month": "2026-01-01",
+        "actual": 323545617.96,
+        "prophet": 401851454.85,
+        "xgboost": 440771040.0,
+        "ensemble": 440771038.97
+      },
+      {
+        "month": "2026-02-01",
+        "actual": 226073390.94,
+        "prophet": 383785600.96,
+        "xgboost": 453072736.0,
+        "ensemble": 453072734.16
+      },
+      {
+        "month": "2026-03-01",
+        "actual": 316347337.79,
+        "prophet": 403653207.55,
+        "xgboost": 427072864.0,
+        "ensemble": 427072863.38
+      },
+      {
+        "month": "2026-04-01",
+        "actual": 423150487.84,
+        "prophet": 290254698.75,
+        "xgboost": 456527552.0,
+        "ensemble": 456527547.6
+      },
+      {
+        "month": "2026-05-01",
+        "actual": 528729889.18,
+        "prophet": 321137456.69,
+        "xgboost": 374025056.0,
+        "ensemble": 374025054.6
+      },
+      {
+        "month": "2026-06-01",
+        "actual": 296511564.16,
+        "prophet": 424635745.64,
+        "xgboost": 388381952.0,
+        "ensemble": 388381952.96
+      }
+    ]
+  },
+  "sac_revenue": {
+    "train": {
+      "months": 101,
+      "range": "2016-01-01 to 2024-05-01"
+    },
+    "test": {
+      "months": 25,
+      "range": "2024-06-01 to 2026-06-01"
+    },
+    "note": "July 2026 excluded from test set",
+    "prophet": {
+      "mape_pct": 28.02,
+      "train_time_s": 0.23
+    },
+    "xgboost": {
+      "mape_pct": 14.62,
+      "n_features": 23,
+      "features": [
+        "revenue_lag_1m",
+        "sac_lag_1m",
+        "vrac_lag_1m",
+        "clinker_lag_1m",
+        "revenue_lag_3m",
+        "sac_lag_3m",
+        "vrac_lag_3m",
+        "clinker_lag_3m",
+        "revenue_lag_6m",
+        "sac_lag_6m",
+        "vrac_lag_6m",
+        "clinker_lag_6m",
+        "revenue_lag_12m",
+        "sac_lag_12m",
+        "vrac_lag_12m",
+        "clinker_lag_12m",
+        "revenue_ma_3m",
+        "revenue_std_3m",
+        "revenue_ma_6m",
+        "revenue_std_6m",
+        "month_num",
+        "quarter",
+        "year"
+      ],
+      "train_time_s": 0.06
+    },
+    "ensemble": {
+      "mape_pct": 14.62,
+      "prophet_weight": 0.0
+    },
+    "monthly_predictions": [
+      {
+        "month": "2024-06-01",
+        "actual": 181677569.21,
+        "prophet": 177609575.6,
+        "xgboost": 192965328.0,
+        "ensemble": 192965321.04
+      },
+      {
+        "month": "2024-07-01",
+        "actual": 223216837.47,
+        "prophet": 161081350.61,
+        "xgboost": 203774976.0,
+        "ensemble": 203774956.64
+      },
+      {
+        "month": "2024-08-01",
+        "actual": 205524257.65,
+        "prophet": 180333309.07,
+        "xgboost": 212167920.0,
+        "ensemble": 212167905.56
+      },
+      {
+        "month": "2024-09-01",
+        "actual": 214345080.6,
+        "prophet": 168100760.31,
+        "xgboost": 210154576.0,
+        "ensemble": 210154556.93
+      },
+      {
+        "month": "2024-10-01",
+        "actual": 239652601.32,
+        "prophet": 178803210.22,
+        "xgboost": 214731376.0,
+        "ensemble": 214731359.71
+      },
+      {
+        "month": "2024-11-01",
+        "actual": 201647919.31,
+        "prophet": 164163336.32,
+        "xgboost": 204595360.0,
+        "ensemble": 204595341.66
+      },
+      {
+        "month": "2024-12-01",
+        "actual": 238817513.75,
+        "prophet": 193693634.96,
+        "xgboost": 203293968.0,
+        "ensemble": 203293963.65
+      },
+      {
+        "month": "2025-01-01",
+        "actual": 135935319.23,
+        "prophet": 135000092.39,
+        "xgboost": 176383552.0,
+        "ensemble": 176383533.23
+      },
+      {
+        "month": "2025-02-01",
+        "actual": 215763861.01,
+        "prophet": 145488274.8,
+        "xgboost": 206123168.0,
+        "ensemble": 206123140.5
+      },
+      {
+        "month": "2025-03-01",
+        "actual": 158111221.36,
+        "prophet": 151801566.25,
+        "xgboost": 171456128.0,
+        "ensemble": 171456119.09
+      },
+      {
+        "month": "2025-04-01",
+        "actual": 200027887.68,
+        "prophet": 102354115.86,
+        "xgboost": 189343808.0,
+        "ensemble": 189343768.55
+      },
+      {
+        "month": "2025-05-01",
+        "actual": 266194942.37,
+        "prophet": 124740315.49,
+        "xgboost": 207770064.0,
+        "ensemble": 207770026.34
+      },
+      {
+        "month": "2025-06-01",
+        "actual": 208144286.78,
+        "prophet": 156425824.92,
+        "xgboost": 158422368.0,
+        "ensemble": 158422367.09
+      },
+      {
+        "month": "2025-07-01",
+        "actual": 273419576.81,
+        "prophet": 141971542.18,
+        "xgboost": 238631696.0,
+        "ensemble": 238631652.16
+      },
+      {
+        "month": "2025-08-01",
+        "actual": 270107949.09,
+        "prophet": 157982162.38,
+        "xgboost": 212901168.0,
+        "ensemble": 212901143.09
+      },
+      {
+        "month": "2025-09-01",
+        "actual": 262781681.78,
+        "prophet": 148072500.53,
+        "xgboost": 231121424.0,
+        "ensemble": 231121386.34
+      },
+      {
+        "month": "2025-10-01",
+        "actual": 260492314.41,
+        "prophet": 157327897.6,
+        "xgboost": 232624176.0,
+        "ensemble": 232624141.85
+      },
+      {
+        "month": "2025-11-01",
+        "actual": 237101593.22,
+        "prophet": 143905912.06,
+        "xgboost": 206814272.0,
+        "ensemble": 206814243.47
+      },
+      {
+        "month": "2025-12-01",
+        "actual": 260403979.91,
+        "prophet": 169723918.48,
+        "xgboost": 225396832.0,
+        "ensemble": 225396806.75
+      },
+      {
+        "month": "2026-01-01",
+        "actual": 172339814.47,
+        "prophet": 117749168.08,
+        "xgboost": 153259536.0,
+        "ensemble": 153259519.9
+      },
+      {
+        "month": "2026-02-01",
+        "actual": 127498839.45,
+        "prophet": 126949366.41,
+        "xgboost": 194538976.0,
+        "ensemble": 194538945.35
+      },
+      {
+        "month": "2026-03-01",
+        "actual": 171909245.46,
+        "prophet": 132418701.46,
+        "xgboost": 209168864.0,
+        "ensemble": 209168829.19
+      },
+      {
+        "month": "2026-04-01",
+        "actual": 210806240.35,
+        "prophet": 89063196.41,
+        "xgboost": 199613376.0,
+        "ensemble": 199613325.86
+      },
+      {
+        "month": "2026-05-01",
+        "actual": 210761115.05,
+        "prophet": 108795627.15,
+        "xgboost": 175256304.0,
+        "ensemble": 175256273.86
+      },
+      {
+        "month": "2026-06-01",
+        "actual": 137204060.17,
+        "prophet": 135326399.56,
+        "xgboost": 184411728.0,
+        "ensemble": 184411705.74
+      }
+    ]
+  },
+  "vrac_revenue": {
+    "train": {
+      "months": 101,
+      "range": "2016-01-01 to 2024-05-01"
+    },
+    "test": {
+      "months": 25,
+      "range": "2024-06-01 to 2026-06-01"
+    },
+    "note": "July 2026 excluded from test set",
+    "prophet": {
+      "mape_pct": 24.03,
+      "train_time_s": 0.22
+    },
+    "xgboost": {
+      "mape_pct": 17.64,
+      "n_features": 23,
+      "features": [
+        "revenue_lag_1m",
+        "sac_lag_1m",
+        "vrac_lag_1m",
+        "clinker_lag_1m",
+        "revenue_lag_3m",
+        "sac_lag_3m",
+        "vrac_lag_3m",
+        "clinker_lag_3m",
+        "revenue_lag_6m",
+        "sac_lag_6m",
+        "vrac_lag_6m",
+        "clinker_lag_6m",
+        "revenue_lag_12m",
+        "sac_lag_12m",
+        "vrac_lag_12m",
+        "clinker_lag_12m",
+        "revenue_ma_3m",
+        "revenue_std_3m",
+        "revenue_ma_6m",
+        "revenue_std_6m",
+        "month_num",
+        "quarter",
+        "year"
+      ],
+      "train_time_s": 0.07
+    },
+    "ensemble": {
+      "mape_pct": 17.64,
+      "prophet_weight": 0.0
+    },
+    "monthly_predictions": [
+      {
+        "month": "2024-06-01",
+        "actual": 232007236.74,
+        "prophet": 206660386.29,
+        "xgboost": 274775488.0,
+        "ensemble": 274775486.07
+      },
+      {
+        "month": "2024-07-01",
+        "actual": 259604380.13,
+        "prophet": 206940619.8,
+        "xgboost": 278248768.0,
+        "ensemble": 278248765.98
+      },
+      {
+        "month": "2024-08-01",
+        "actual": 232883541.64,
+        "prophet": 222731785.51,
+        "xgboost": 246254688.0,
+        "ensemble": 246254687.33
+      },
+      {
+        "month": "2024-09-01",
+        "actual": 231963900.62,
+        "prophet": 228262095.68,
+        "xgboost": 279387936.0,
+        "ensemble": 279387934.55
+      },
+      {
+        "month": "2024-10-01",
+        "actual": 234986904.68,
+        "prophet": 254688286.7,
+        "xgboost": 251640192.0,
+        "ensemble": 251640192.09
+      },
+      {
+        "month": "2024-11-01",
+        "actual": 193175239.38,
+        "prophet": 237501101.08,
+        "xgboost": 223477440.0,
+        "ensemble": 223477440.4
+      },
+      {
+        "month": "2024-12-01",
+        "actual": 223911409.47,
+        "prophet": 237899170.88,
+        "xgboost": 222414480.0,
+        "ensemble": 222414480.44
+      },
+      {
+        "month": "2025-01-01",
+        "actual": 127567723.44,
+        "prophet": 190075707.33,
+        "xgboost": 187819744.0,
+        "ensemble": 187819744.06
+      },
+      {
+        "month": "2025-02-01",
+        "actual": 198890472.96,
+        "prophet": 223748850.04,
+        "xgboost": 227537840.0,
+        "ensemble": 227537839.89
+      },
+      {
+        "month": "2025-03-01",
+        "actual": 192950205.59,
+        "prophet": 199886189.03,
+        "xgboost": 181245424.0,
+        "ensemble": 181245424.53
+      },
+      {
+        "month": "2025-04-01",
+        "actual": 198798071.51,
+        "prophet": 154911734.61,
+        "xgboost": 219418784.0,
+        "ensemble": 219418782.17
+      },
+      {
+        "month": "2025-05-01",
+        "actual": 266781093.51,
+        "prophet": 171186012.14,
+        "xgboost": 223050736.0,
+        "ensemble": 223050734.53
+      },
+      {
+        "month": "2025-06-01",
+        "actual": 219591932.02,
+        "prophet": 197254705.67,
+        "xgboost": 235659536.0,
+        "ensemble": 235659534.91
+      },
+      {
+        "month": "2025-07-01",
+        "actual": 309509010.24,
+        "prophet": 197501979.93,
+        "xgboost": 260777648.0,
+        "ensemble": 260777646.21
+      },
+      {
+        "month": "2025-08-01",
+        "actual": 293254346.77,
+        "prophet": 212487938.41,
+        "xgboost": 270151424.0,
+        "ensemble": 270151422.37
+      },
+      {
+        "month": "2025-09-01",
+        "actual": 300207522.34,
+        "prophet": 217959235.63,
+        "xgboost": 264002976.0,
+        "ensemble": 264002974.7
+      },
+      {
+        "month": "2025-10-01",
+        "actual": 286084487.69,
+        "prophet": 243446831.06,
+        "xgboost": 295522432.0,
+        "ensemble": 295522430.53
+      },
+      {
+        "month": "2025-11-01",
+        "actual": 239119131.04,
+        "prophet": 226613683.02,
+        "xgboost": 257058416.0,
+        "ensemble": 257058415.14
+      },
+      {
+        "month": "2025-12-01",
+        "actual": 259568187.6,
+        "prophet": 227357079.78,
+        "xgboost": 277193824.0,
+        "ensemble": 277193822.59
+      },
+      {
+        "month": "2026-01-01",
+        "actual": 151205803.49,
+        "prophet": 181511341.55,
+        "xgboost": 181839824.0,
+        "ensemble": 181839823.99
+      },
+      {
+        "month": "2026-02-01",
+        "actual": 98574551.49,
+        "prophet": 213641166.72,
+        "xgboost": 196098736.0,
+        "ensemble": 196098736.5
+      },
+      {
+        "month": "2026-03-01",
+        "actual": 144438092.33,
+        "prophet": 190804088.68,
+        "xgboost": 185481968.0,
+        "ensemble": 185481968.15
+      },
+      {
+        "month": "2026-04-01",
+        "actual": 172213758.95,
+        "prophet": 147698696.7,
+        "xgboost": 160081408.0,
+        "ensemble": 160081407.65
+      },
+      {
+        "month": "2026-05-01",
+        "actual": 185715609.05,
+        "prophet": 163711910.47,
+        "xgboost": 168315600.0,
+        "ensemble": 168315599.87
+      },
+      {
+        "month": "2026-06-01",
+        "actual": 107883006.99,
+        "prophet": 187858165.4,
+        "xgboost": 158249024.0,
+        "ensemble": 158249024.84
+      }
+    ]
+  },
+  "clinker_revenue": {
+    "train": {
+      "months": 101,
+      "range": "2016-01-01 to 2024-05-01"
+    },
+    "test": {
+      "months": 25,
+      "range": "2024-06-01 to 2026-06-01"
+    },
+    "note": "July 2026 excluded from test set",
+    "prophet": {
+      "mape_pct": 194.65,
+      "train_time_s": 0.21
+    },
+    "xgboost": {
+      "mape_pct": 194.94,
+      "n_features": 23,
+      "features": [
+        "revenue_lag_1m",
+        "sac_lag_1m",
+        "vrac_lag_1m",
+        "clinker_lag_1m",
+        "revenue_lag_3m",
+        "sac_lag_3m",
+        "vrac_lag_3m",
+        "clinker_lag_3m",
+        "revenue_lag_6m",
+        "sac_lag_6m",
+        "vrac_lag_6m",
+        "clinker_lag_6m",
+        "revenue_lag_12m",
+        "sac_lag_12m",
+        "vrac_lag_12m",
+        "clinker_lag_12m",
+        "revenue_ma_3m",
+        "revenue_std_3m",
+        "revenue_ma_6m",
+        "revenue_std_6m",
+        "month_num",
+        "quarter",
+        "year"
+      ],
+      "train_time_s": 0.05
+    },
+    "ensemble": {
+      "mape_pct": 194.94,
+      "prophet_weight": 0.0
+    },
+    "monthly_predictions": [
+      {
+        "month": "2024-06-01",
+        "actual": 74242415.08,
+        "prophet": 205134527.32,
+        "xgboost": 51308108.0,
+        "ensemble": 51308123.06
+      },
+      {
+        "month": "2024-07-01",
+        "actual": 25750835.08,
+        "prophet": 12856627.86,
+        "xgboost": 10888428.0,
+        "ensemble": 10888428.19
+      },
+      {
+        "month": "2024-08-01",
+        "actual": 106079927.54,
+        "prophet": 43527879.19,
+        "xgboost": 67852848.0,
+        "ensemble": 67852845.62
+      },
+      {
+        "month": "2024-09-01",
+        "actual": 73673087.54,
+        "prophet": 87395901.46,
+        "xgboost": 1817713.25,
+        "ensemble": 1817721.63
+      },
+      {
+        "month": "2024-10-01",
+        "actual": 0.0,
+        "prophet": 47281517.92,
+        "xgboost": 46291992.0,
+        "ensemble": 46291992.1
+      },
+      {
+        "month": "2024-11-01",
+        "actual": 18674755.2,
+        "prophet": 13992537.95,
+        "xgboost": 42774980.0,
+        "ensemble": 42774977.18
+      },
+      {
+        "month": "2024-12-01",
+        "actual": 12187402.62,
+        "prophet": 47534553.17,
+        "xgboost": 90093632.0,
+        "ensemble": 90093627.83
+      },
+      {
+        "month": "2025-01-01",
+        "actual": 69741343.24,
+        "prophet": 159177109.23,
+        "xgboost": 66287968.0,
+        "ensemble": 66287977.09
+      },
+      {
+        "month": "2025-02-01",
+        "actual": 4836721.94,
+        "prophet": 79696937.24,
+        "xgboost": 76993200.0,
+        "ensemble": 76993200.26
+      },
+      {
+        "month": "2025-03-01",
+        "actual": 0.0,
+        "prophet": 94423292.08,
+        "xgboost": 82113208.0,
+        "ensemble": 82113209.2
+      },
+      {
+        "month": "2025-04-01",
+        "actual": 66940986.0,
+        "prophet": 81948480.21,
+        "xgboost": 34288080.0,
+        "ensemble": 34288084.66
+      },
+      {
+        "month": "2025-05-01",
+        "actual": 162472789.54,
+        "prophet": 77319858.4,
+        "xgboost": 163474048.0,
+        "ensemble": 163474039.57
+      },
+      {
+        "month": "2025-06-01",
+        "actual": 0.0,
+        "prophet": 235501937.37,
+        "xgboost": 30636360.0,
+        "ensemble": 30636380.05
+      },
+      {
+        "month": "2025-07-01",
+        "actual": 12139020.0,
+        "prophet": 14033285.0,
+        "xgboost": 53463152.0,
+        "ensemble": 53463148.14
+      },
+      {
+        "month": "2025-08-01",
+        "actual": 48788807.54,
+        "prophet": 50165944.4,
+        "xgboost": 79753664.0,
+        "ensemble": 79753661.1
+      },
+      {
+        "month": "2025-09-01",
+        "actual": 26876927.08,
+        "prophet": 100034128.62,
+        "xgboost": 53419048.0,
+        "ensemble": 53419052.56
+      },
+      {
+        "month": "2025-10-01",
+        "actual": 0.0,
+        "prophet": 53790870.31,
+        "xgboost": 78788096.0,
+        "ensemble": 78788093.55
+      },
+      {
+        "month": "2025-11-01",
+        "actual": 0.0,
+        "prophet": 15941321.9,
+        "xgboost": 69387400.0,
+        "ensemble": 69387394.77
+      },
+      {
+        "month": "2025-12-01",
+        "actual": 32714010.62,
+        "prophet": 54693958.65,
+        "xgboost": 63383680.0,
+        "ensemble": 63383679.15
+      },
+      {
+        "month": "2026-01-01",
+        "actual": 0.0,
+        "prophet": 180943709.77,
+        "xgboost": 117452576.0,
+        "ensemble": 117452582.21
+      },
+      {
+        "month": "2026-02-01",
+        "actual": 0.0,
+        "prophet": 89375801.83,
+        "xgboost": 154414320.0,
+        "ensemble": 154414313.63
+      },
+      {
+        "month": "2026-03-01",
+        "actual": 0.0,
+        "prophet": 106855515.22,
+        "xgboost": 90914488.0,
+        "ensemble": 90914489.56
+      },
+      {
+        "month": "2026-04-01",
+        "actual": 40130488.54,
+        "prophet": 92969395.18,
+        "xgboost": 88019968.0,
+        "ensemble": 88019968.48
+      },
+      {
+        "month": "2026-05-01",
+        "actual": 132253165.08,
+        "prophet": 88701728.55,
+        "xgboost": 71768776.0,
+        "ensemble": 71768777.66
+      },
+      {
+        "month": "2026-06-01",
+        "actual": 51424497.0,
+        "prophet": 265763633.69,
+        "xgboost": 59573056.0,
+        "ensemble": 59573076.18
+      }
+    ]
+  }
+}

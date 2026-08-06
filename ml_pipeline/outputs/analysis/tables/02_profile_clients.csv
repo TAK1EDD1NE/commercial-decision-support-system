@@ -1,0 +1,10 @@
+column,dtype,nulls,null_pct,unique,sample_values
+date_creation,datetime64[ns],9489,73.9,996,"[Timestamp('2012-01-30 00:00:00'), Timestamp('2015-06-24 00:00:00'), Timestamp('2015-06-24 00:00:00')]"
+secteur_activite,float64,9209,71.7,18,"[21.0, 21.0, 21.0]"
+nature,float64,9209,71.7,3,"[2.0, 2.0, 2.0]"
+client_id,int64,0,0.0,12842,"[2205, 2206, 2207]"
+code,int64,0,0.0,12834,"[47402125, 49622125, 49632125]"
+solde_terme,float64,0,0.0,90,"[0.0, 0.0, 0.0]"
+solde_avance,float64,0,0.0,436,"[0.0, 0.0, 0.0]"
+blocked,int64,0,0.0,2,"[0, 0, 0]"
+exonhored,int64,0,0.0,2,"[0, 0, 0]"

@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+factures,montant_remise,546303.0,2330.9711503469684,58162.900928703006,0.0,0.0,2268.53,5062.56,9037.95,25069.98,16363139.79,106,0.0,366009,67.0

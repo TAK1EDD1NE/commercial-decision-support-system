@@ -1,0 +1,13 @@
+column,dtype,nulls,null_pct,unique,sample_values
+produit_id,float64,211940,100.0,0,[]
+qt_clinker,float64,1,0.0,136,"[0.0, 0.0, 0.0]"
+qt_clinkerl,float64,1,0.0,207,"[0.0, 0.0, 0.0]"
+commande_id,int64,0,0.0,211940,"[6815, 6816, 6817]"
+programme_id,int64,0,0.0,255,"[1440, 1440, 1440]"
+projet_id,int64,0,0.0,7000,"[3313, 3313, 3313]"
+date_commande,datetime64[ns],0,0.0,3029,"[Timestamp('2016-01-17 00:00:00'), Timestamp('2016-01-20 00:00:00'), Timestamp('2016-01-24 00:00:00')]"
+mode_paiement,object,0,0.0,3,"['C', 'C', 'C']"
+qt_vrac,int64,0,0.0,90,"[0, 0, 0]"
+qt_sac,float64,0,0.0,971,"[20.0, 20.0, 20.0]"
+qt_vracl,int64,0,0.0,98,"[0, 0, 0]"
+qt_sacl,int64,0,0.0,995,"[20, 20, 20]"

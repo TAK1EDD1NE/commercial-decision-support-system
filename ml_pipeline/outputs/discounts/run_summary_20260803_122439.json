@@ -1,0 +1,7 @@
+{
+  "model": "discount_recommendation",
+  "n_clients": 3633,
+  "avg_recommended": 0.036882947862738914,
+  "median_recommended": 0.036820296198129654,
+  "run_timestamp": "2026-08-03T12:24:39.132280"
+}

@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+projets,DELAIS,10199.0,11.958035101480537,9.80700226833956,1.0,12.0,12.0,26.0,36.0,36.0,70.0,0,0.0,0,0.0

@@ -1,0 +1,32 @@
+{
+  "model": "revenue_forecast",
+  "targets": [
+    "total_revenue",
+    "sac_revenue",
+    "vrac_revenue",
+    "clinker_revenue"
+  ],
+  "metrics": {
+    "total_revenue": {
+      "mae": 70798106.9843265,
+      "mape": 25.674524604649346,
+      "rmse": 75656440.73091629
+    },
+    "sac_revenue": {
+      "mae": 38062541.96888127,
+      "mape": 32.909729297378156,
+      "rmse": 47606953.38756573
+    },
+    "vrac_revenue": {
+      "mae": 42815326.20361572,
+      "mape": 44.358531326494536,
+      "rmse": 54523204.010267854
+    },
+    "clinker_revenue": {
+      "mae": 20551084.76734868,
+      "mape": 17.104501723619336,
+      "rmse": 25522303.637575362
+    }
+  },
+  "run_timestamp": "2026-07-18T16:57:58.879697"
+}

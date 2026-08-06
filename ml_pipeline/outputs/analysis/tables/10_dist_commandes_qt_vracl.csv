@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+commandes,qt_vracl,211940.0,19.255529866943476,67.46956696755919,0.0,0.0,20.0,40.0,80.0,240.0,2380.0,0,0.0,134427,63.4

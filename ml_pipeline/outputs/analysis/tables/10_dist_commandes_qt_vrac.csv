@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+commandes,qt_vrac,211940.0,22.6830329338492,77.4810909151401,0.0,0.0,20.0,40.0,100.0,260.0,3000.0,0,0.0,125965,59.4

@@ -1,0 +1,6 @@
+column,dtype,nulls,null_pct,unique,sample_values
+REMISE,float64,5,100.0,0,[]
+PRODUIT_ID,int64,0,0.0,5,"[1, 2, 3]"
+CODE,object,0,0.0,5,"['110112', '110102', '100102']"
+DESIGNATION,object,0,0.0,5,"['Ciment CPJ-CEM II/A 42.5 Vrac', 'Ciment CPJ-CEM II /A 42.5 SAC', 'CLINKER']"
+PU,float64,0,0.0,4,"[5648.72, 6328.2, 3950.0]"

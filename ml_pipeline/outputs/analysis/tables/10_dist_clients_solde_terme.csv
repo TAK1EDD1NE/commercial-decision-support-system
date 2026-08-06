@@ -1,0 +1,2 @@
+table,column,count,mean,std,min,50%,75%,90%,95%,99%,max,nulls,null_pct,zeros,zeros_pct
+clients,solde_terme,12842.0,-1103090.9347123501,52367613.61679011,-4536937259.76,0.0,0.0,0.0,0.0,0.0,5278834.07,0,0.0,12753,99.3

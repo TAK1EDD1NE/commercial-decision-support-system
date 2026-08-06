@@ -1,0 +1,38 @@
+{
+  "model": "revenue_forecast",
+  "targets": [
+    "total_revenue",
+    "sac_revenue",
+    "vrac_revenue",
+    "clinker_revenue"
+  ],
+  "metrics": {
+    "total_revenue": {
+      "mae": 138409617.57800063,
+      "mape": 51.449000407254296,
+      "rmse": 151735859.50751713
+    },
+    "sac_revenue": {
+      "mae": 53878191.01869545,
+      "mape": 46.20665107945576,
+      "rmse": 63955346.481615886
+    },
+    "vrac_revenue": {
+      "mae": 55155527.92974331,
+      "mape": 56.81920484182089,
+      "rmse": 69945268.19707058
+    },
+    "clinker_revenue": {
+      "mae": 37568481.60050961,
+      "mape": 51.48205697988269,
+      "rmse": 40265262.12480246
+    }
+  },
+  "prophet_weights": {
+    "total_revenue": 0.549,
+    "sac_revenue": 0.494,
+    "vrac_revenue": 0.376,
+    "clinker_revenue": 0.893
+  },
+  "run_timestamp": "2026-07-30T15:41:35.611799"
+}
