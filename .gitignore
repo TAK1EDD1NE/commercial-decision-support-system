@@ -4,7 +4,9 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Pipeline data copy (original data lives in Data/ as the source of truth)
+# Data (raw CSVs + collection SQL — kept locally on the workstation/VM, not versioned)
+Data/
+data collection/
 ml_pipeline/data/
 
 # Model artifacts
