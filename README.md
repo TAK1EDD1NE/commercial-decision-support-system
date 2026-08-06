@@ -1,7 +1,7 @@
 # Système d'aide à la décision commerciale — GICA / SCHB
 
 Ce projet a été développé dans le cadre d'un **stage effectué au sein du groupe
-GICA — Société des Ciments de Hammam Bouziane (SCHB)**. L'objectif du stage
+GICA — Société des Ciments de Hamma Bouziane (SCHB)**. L'objectif du stage
 était de concevoir et de mettre en production un pipeline d'apprentissage
 automatique exploitant les données commerciales de l'entreprise : prévision des
 revenus, segmentation de la clientèle et recommandations de remises, le tout
